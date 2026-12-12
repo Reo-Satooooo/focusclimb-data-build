@@ -1,0 +1,17 @@
+{
+  "name": "focusclimb-data-build",
+  "private": true,
+  "description": "FocusClimb の山のデータ（ルート・地形・衛星写真）を GitHub Actions で作るスクリプト。focusclimb から書き出したもの",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsx scripts/catalog/pipeline.ts"
+  },
+  "dependencies": {
+    "geotiff": "2.1.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "tsx": "4.20.6",
+    "typescript": "6.0.3"
+  }
+}

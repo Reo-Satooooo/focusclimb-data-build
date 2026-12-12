@@ -1,0 +1,11 @@
+{
+ "note": "公開リポジトリでの試し: スイス・イタリアの大きい地域（私用リポジトリでは、スイスを落とし始めて runner が応答しなくなった）。R2 には送らない",
+ "mountains": [
+  "Q15312",
+  "Q1374",
+  "Q15132"
+ ],
+ "includeBundled": false,
+ "upload": false,
+ "maxMinutes": 300
+}

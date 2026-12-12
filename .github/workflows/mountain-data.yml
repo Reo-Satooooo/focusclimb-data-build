@@ -1,0 +1,132 @@
+# 山のデータ（ルート・地形・衛星写真）を作り、R2（data.focusclimb.net）に置く（ADR-0008・ADR-0010）
+# 動かし方: data-build/request.json を直して main に push する。または Actions の画面から手で（workflow_dispatch）
+# 公開リポジトリの runner で動かす（分数は無料）。外の人のプルリクエストでは動かさない（pull_request・pull_request_target を使わない）
+# R2 の鍵は Secrets だけから読み、R2 に送る回だけ渡す。作り終えた山はその都度 R2 に送り、止められても次の回は R2 から続ける
+name: mountain-data
+
+on:
+  push:
+    branches: [main]
+    paths: ['data-build/request.json']
+  workflow_dispatch:
+
+concurrency:
+  group: mountain-data
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4.2.2
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4.1.0
+        with:
+          node-version: 20.19.4
+          cache: npm
+
+      - name: 依頼を読む
+        id: req
+        run: |
+          node -e "const r=require('./data-build/request.json');console.log('upload='+(r.upload===true));console.log('trial='+(r.includeBundled===true))" >> "$GITHUB_OUTPUT"
+          cat data-build/request.json
+
+      - name: 空きディスクを増やす（使わない道具を消す）
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: 道具を入れる（osmium・ImageMagick）
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends osmium-tool imagemagick
+          osmium --version | head -1
+          convert -version | head -1
+
+      - run: npm ci
+
+      - name: 前の回の続きを受け取る
+        uses: actions/cache/restore@v4.2.0
+        with:
+          path: |
+            data-raw/pipeline
+            data-raw/r2
+            data-raw/catalog/routes
+            data-raw/catalog/osm-geofabrik
+            data-raw/catalog/geofabrik/cut
+            data-raw/catalog/geofabrik/index-v1.json
+          key: mountain-data-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: mountain-data-v1-
+
+      # R2 に送る回は、作り終えた山をその都度送り、止められても次の回は R2 から続ける（鍵は Secrets から。試しの回は使わない）
+      # 監視: メモリ・ディスク・受信量を 30 秒ごとに出す（私用リポジトリでは、大きなファイルを落とし始めると runner が応答しなくなった）
+      - name: 作る
+        id: pipeline
+        env:
+          AWS_ACCESS_KEY_ID: ${{ steps.req.outputs.upload == 'true' && secrets.R2_ACCESS_KEY_ID || '' }}
+          AWS_SECRET_ACCESS_KEY: ${{ steps.req.outputs.upload == 'true' && secrets.R2_SECRET_ACCESS_KEY || '' }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ steps.req.outputs.upload == 'true' && secrets.R2_ACCOUNT_ID || '' }}
+          R2_BUCKET: ${{ steps.req.outputs.upload == 'true' && secrets.R2_BUCKET || '' }}
+        run: |
+          (while true; do echo "[監視] $(date -u +%T) $(free -m | awk '/Mem/{print "メモリ 使用 "$3"MB 空き "$7"MB"}') $(df -m / | awk 'NR==2{print "ディスク 空き "$4"MB"}') 受信 $(awk '/eth0/{print int($2/1e6)"MB"}' /proc/net/dev) 負荷 $(cut -d' ' -f1 /proc/loadavg)"; sleep 30; done) &
+          npx tsx scripts/catalog/pipeline.ts
+
+      - name: 次の回へ渡す
+        if: always()
+        uses: actions/cache/save@v4.2.0
+        with:
+          path: |
+            data-raw/pipeline
+            data-raw/r2
+            data-raw/catalog/routes
+            data-raw/catalog/osm-geofabrik
+            data-raw/catalog/geofabrik/cut
+            data-raw/catalog/geofabrik/index-v1.json
+          key: mountain-data-v1-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # 成果物の置き場は 500MB まで。山のデータは試し（同梱の 6 座を作る回）だけ置く。ほかは記録だけ（山のデータは cache と R2 にある）
+      - name: 成果物に置く（記録）
+        if: always()
+        uses: actions/upload-artifact@v4.6.0
+        with:
+          name: mountain-data-log-${{ github.run_id }}
+          path: |
+            data-raw/pipeline
+            data-raw/catalog/routes
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: 成果物に置く（試しの山のデータ）
+        if: always() && steps.req.outputs.upload != 'true' && steps.req.outputs.trial == 'true'
+        uses: actions/upload-artifact@v4.6.0
+        with:
+          name: mountain-data-${{ github.run_id }}
+          path: data-raw/r2
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: R2 に送る
+        if: steps.pipeline.outcome == 'success' && steps.req.outputs.upload == 'true'
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          if [ -z "$AWS_ACCESS_KEY_ID" ] || [ -z "$R2_ACCOUNT_ID" ] || [ -z "$R2_BUCKET" ]; then
+            echo "R2 の Secrets が無い"; exit 1
+          fi
+          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          aws s3 sync data-raw/r2/mountains "s3://${R2_BUCKET}/mountains" --endpoint-url "$ENDPOINT" \
+            --exclude "*/index.json" --cache-control "public, max-age=86400" --only-show-errors
+          # 一覧は最後に送る（山のファイルがそろってから、アプリに見える）
+          aws s3 cp data-raw/r2/mountains/v1/index.json "s3://${R2_BUCKET}/mountains/v1/index.json" --endpoint-url "$ENDPOINT" \
+            --cache-control "public, max-age=300" --content-type application/json
