@@ -1,11 +1,7 @@
 {
- "note": "公開リポジトリでの試しの 2 回目: 配布元につながるかを確かめる（1 回目は Geofabrik につながらなかった）。R2 には送らない",
- "mountains": [
-  "Q15312",
-  "Q1374",
-  "Q15132"
- ],
+ "note": "421 座（同梱の 6 座を除く 415 座）を作って R2 に送る（公開リポジトリ、ADR-0010）。1 回は 300 分まで、続きは R2 と cache から",
+ "mountains": "all",
  "includeBundled": false,
- "upload": false,
+ "upload": true,
  "maxMinutes": 300
 }
