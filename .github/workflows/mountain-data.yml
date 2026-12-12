@@ -51,6 +51,16 @@ jobs:
 
       - run: npm ci
 
+      # 配布元につながるか（Geofabrik は 2026-12-12 から Actions からつながらない。docs/blockers.md）。答えの番号だけを出す
+      - name: 配布元につながるか
+        continue-on-error: true
+        run: |
+          for u in https://download.geofabrik.de/index-v1.json https://download.openstreetmap.fr/extracts/europe/switzerland-latest.osm.pbf \
+                   https://overpass-api.de/api/status https://overpass.private.coffee/api/status https://maps.mail.ru/osm/tools/overpass/api/status \
+                   https://copernicus-dem-30m.s3.amazonaws.com/ https://earth-search.aws.element84.com/v1 https://cyberjapandata.gsi.go.jp/; do
+            echo "$u $(curl -s -o /dev/null -m 20 -I -w '%{http_code}' "$u" || echo 失敗)"
+          done
+
       - name: 前の回の続きを受け取る
         uses: actions/cache/restore@v4.2.0
         with:
