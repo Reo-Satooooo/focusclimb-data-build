@@ -121,9 +121,12 @@ export async function buildR2Mountain(m: CatalogMountain, catalogWalk: number | 
   }
 
   // 区切り: 始まり（登山口・バス停・山小屋などの名前があればその名前）→ ルートの近くの名前のある山小屋 → 終わり（山頂か道の終わり）
-  const els = existsSync(`${OSM_GEOFABRIK}/${m.q}.json`)
-    ? (JSON.parse(readFileSync(`${OSM_GEOFABRIK}/${m.q}.json`, 'utf8')).elements as OsmElement[])
-    : [];
+  const osm = existsSync(`${OSM_GEOFABRIK}/${m.q}.json`)
+    ? (JSON.parse(readFileSync(`${OSM_GEOFABRIK}/${m.q}.json`, 'utf8')) as { source?: string; elements: OsmElement[] })
+    : { elements: [] };
+  const els = osm.elements;
+  // 取り先: Geofabrik のまとめデータ（source に Geofabrik）か、Overpass の答え（1 回目・C で 1 座ずつ）
+  const osmSource = osm.source?.startsWith('Geofabrik') ? 'Geofabrik' : 'Overpass';
   const nearest = (p: LatLon) => {
     let best = { i: 0, d: Infinity };
     lls.forEach((q, i) => {
@@ -207,7 +210,7 @@ export async function buildR2Mountain(m: CatalogMountain, catalogWalk: number | 
   writeFileSync(
     `${out}/route.json`,
     JSON.stringify({
-      source: `OpenStreetMap（${els.length ? 'Geofabrik' : 'Overpass'}、自動のルート ${r.status}）`,
+      source: `OpenStreetMap（${osmSource}、自動のルート ${r.status}）`,
       mountain: { id: m.q, wikidata: m.q, names: m.names, summitElevation: m.elevationM },
       endsAtSummit: r.goal?.kind === 'summit',
       walkMinutes: catalogWalk ?? r.walkMinutes ?? null,

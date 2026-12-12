@@ -2,8 +2,8 @@
 /**
  * 山のデータ（ルート・地形・衛星写真）を GitHub Actions（.github/workflows/mountain-data.yml）で作る（玲央の決定: データ作りはクラウド。ADR-0008）。
  * 依頼: data-build/request.json（どの山を・R2 に送るか・何分まで）
- * 流れ: Geofabrik の地域を 1 つずつ落として山ごとに切り出し、地域のファイルを消す（Actions は空きディスクが小さい）。
- *       山の使う地域がそろったら、その山のルート（auto-route.ts）→ 地形とルートの JSON（build-r2.ts）→ 衛星写真（fetch-satellite.ts）
+ * 流れ: 山ごとに、まわりの OSM を Overpass の公開サーバーから 1 座ずつ取り（玲央の決定 C。大きな地域のファイルは落とさない）、
+ *       その山のルート（auto-route.ts）→ 地形とルートの JSON（build-r2.ts）→ 衛星写真（fetch-satellite.ts）
  * 続きから: 作り終えた山は data-raw/pipeline/state.json に残す（Actions の cache で次の回へ渡す）。何分までかを過ぎたら止まる
  * 出力: data-raw/r2/mountains/v<版>/<Q>/（R2 に置く形）・index.json（r2-manifest.ts）・data-raw/pipeline/（記録）
  * 使い方: npx tsx scripts/catalog/pipeline.ts（依頼のファイルを読む）
@@ -17,15 +17,8 @@ import { readWideRoutes, routeMountain } from './auto-route';
 import type { CatalogMountain } from './build-catalog';
 import { R2_DIR, R2_VERSION, buildR2Mountain, r2MountainDir } from './build-r2';
 import { CATALOG_JSON } from './catalog-files';
-import {
-  OSM_GEOFABRIK,
-  cutRegion,
-  loadRegions,
-  mergeMountain,
-  oplOf,
-  planRegions,
-  radiusReader,
-} from './fetch-osm-geofabrik';
+import { OVERPASS_GAP_MS, fetchArea } from './fetch-osm-areas';
+import { OSM_GEOFABRIK, radiusReader } from './fetch-osm-geofabrik';
 import { SATELLITE_META_DIR, writeManifest } from './r2-manifest';
 
 export const REQUEST_JSON = 'data-build/request.json';
@@ -39,7 +32,7 @@ export type Request = {
   includeBundled: boolean;
   /** 作り終えたら R2 に送る（玲央の「進めて」の後だけ true にする） */
   upload: boolean;
-  /** この分を過ぎたら次の地域に進まずに止まる（Actions の 1 回は 6 時間まで） */
+  /** この分を過ぎたら次の山に進まずに止まる（Actions の 1 回は 6 時間まで） */
   maxMinutes: number;
 };
 
@@ -237,6 +230,9 @@ async function main() {
     r2.pushAll();
     save();
   }
+  // 取れなかった・地形の取得に失敗した山は、回ごとに取り直す（公開サーバーの混み・一時的な失敗）。ルートが無い山は取り直さない
+  for (const [q, st] of Object.entries(state.mountains))
+    if (st.status === 'failed' && (st.step === 'osm' || st.step === 'terrain')) delete state.mountains[q];
   const todo = targets.filter((m) => !state.mountains[m.q]);
   console.log(`対象 ${targets.length} 座（作り終えた ${targets.length - todo.length}・残り ${todo.length}）`);
 
@@ -252,51 +248,47 @@ async function main() {
     console.log(
       `${m.q} ${m.names.en}: ${s.status}${s.step ? `（${s.step}: ${s.reason}）` : ''}${s.satellite === false ? `（${s.reason}）` : ''}`,
     );
-    // 切り出しはもう要らない（ディスクを空ける）
-    for (const r of rs) if (existsSync(oplOf(r, m.q))) rmSync(oplOf(r, m.q));
     save();
     r2?.push(m.q);
   };
 
-  // 前の回で切り出しまで済んだ山（data-raw/catalog/osm-geofabrik/<Q>.json）は、地域を落とさずに作る
-  let stopped = false;
+  // 山ごとに Overpass から取る（同時に 1 つ。取ったら間をあける）。前の回で取れている山（osm-geofabrik/<Q>.json）は取り直さない
+  const radiusOf = radiusReader();
+  mkdirSync(OSM_GEOFABRIK, { recursive: true });
   for (const m of todo) {
-    if (!existsSync(`${OSM_GEOFABRIK}/${m.q}.json`)) continue;
-    if ((stopped = over())) break;
-    await make(m, [], 0);
-  }
-
-  // 残りは Geofabrik の地域から 1 つずつ（落として切り出したら消す）
-  const rest = todo.filter((m) => !state.mountains[m.q]);
-  let regionsDone = 0;
-  if (!stopped && rest.length) {
-    const radiusOf = radiusReader();
-    const { plan, byRegion } = planRegions(await loadRegions(), rest, radiusOf);
-    // ★ 小さい地域から（地域の形の広さで代わりにする）。山は使う地域がそろったらすぐに作る
-    const order = [...byRegion.entries()].sort((a, b) => a[1].region.area - b[1].region.area);
-    for (const [id, { region, qs }] of order) {
-      if (over()) break;
-      const t = Date.now();
-      const cut = await cutRegion(id, region, qs, radiusOf, true);
-      if (cut) state.regions[id] = { seconds: seconds(t), mountains: cut, at: new Date().toISOString() };
-      regionsDone++;
-      for (const m of qs) {
-        const rs = plan.get(m.q) ?? [];
-        if (state.mountains[m.q] || !mergeMountain(m.q, rs)) continue;
-        await make(
-          m,
-          rs,
-          rs.reduce((a, r) => a + (state.regions[r]?.seconds ?? 0) / (state.regions[r]?.mountains || 1), 0),
-        );
+    if (over()) break;
+    const file = `${OSM_GEOFABRIK}/${m.q}.json`;
+    let source = 'cache';
+    const t = Date.now();
+    if (!existsSync(file)) {
+      try {
+        source = await fetchArea(m.coord.lat, m.coord.lon, radiusOf(m.q), file);
+      } catch (e) {
+        state.mountains[m.q] = {
+          status: 'failed',
+          step: 'osm',
+          reason: (e as Error).message,
+          regions: [],
+          seconds: { osm: seconds(t), route: 0, terrain: 0, satellite: 0 },
+          at: new Date().toISOString(),
+        };
+        console.log(`${m.q} ${m.names.en}: failed（osm: ${(e as Error).message}）`);
+        save();
+        r2?.push(m.q);
+        continue;
       }
     }
+    const osmSeconds = seconds(t);
+    await make(m, [source], osmSeconds);
+    // 公開サーバーに負担をかけすぎない（取った山のあと、作る時間とは別に間をあける）
+    if (source !== 'cache') await new Promise((r) => setTimeout(r, OVERPASS_GAP_MS));
   }
   const minutes = (Date.now() - t0) / 60_000;
   state.runs.push({
     at: new Date().toISOString(),
     minutes: Math.round(minutes * 10) / 10,
     done: Object.keys(state.mountains).length,
-    regions: regionsDone,
+    regions: 0,
   });
   save();
   const manifest = writeManifest();

@@ -18,9 +18,9 @@ const WAIT_MS = 12_000;
 // 車道は登山口へつなぐ分だけ（service・secondary などは数が多く重いので取らない）
 const HIGHWAYS = 'path|footway|track|steps|bridleway|pedestrian|unclassified|tertiary';
 
-export function areaQuery(lat: number, lon: number): string {
-  const a = `(around:${AREA_RADIUS_M},${lat},${lon})`;
-  return `[out:json][timeout:180];
+export function areaQuery(lat: number, lon: number, radiusM = AREA_RADIUS_M): string {
+  const a = `(around:${radiusM},${lat},${lon})`;
+  return `[out:json][timeout:${radiusM > AREA_RADIUS_M ? 600 : 180}];
 (
   way["highway"~"^(${HIGHWAYS})$"]${a};
   relation["route"~"^(hiking|foot|mountain_hiking)$"]${a};
@@ -32,6 +32,50 @@ export function areaQuery(lat: number, lon: number): string {
   node["natural"~"^(peak|volcano)$"](around:2000,${lat},${lon});
 );
 out body geom qt;`;
+}
+
+/**
+ * ★ Overpass の公開サーバー（玲央の決定 C: 1 座ずつ・間をあけて取る）。同時に 1 つだけ。失敗したら待つ時間をのばして、次のサーバーで取り直す
+ * （GitHub Actions からつながることを確かめたもの。run 48954674635）
+ */
+export const OVERPASS_SERVERS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+];
+/** 1 座を取ったあとに待つ秒（公開サーバーに負担をかけすぎない） */
+export const OVERPASS_GAP_MS = 15_000;
+const OVERPASS_RETRY_MS = [60_000, 120_000, 300_000, 600_000];
+
+/**
+ * 1 座のまわりの OSM を Overpass から取って file に書く（Overpass の答えのまま）。取れなければ理由を投げる。
+ * 時間切れで途中までの答え（remark に error）は失敗として扱う
+ */
+export async function fetchArea(lat: number, lon: number, radiusM: number, file: string): Promise<string> {
+  let last = '';
+  for (let attempt = 0; attempt <= OVERPASS_RETRY_MS.length; attempt++) {
+    const server = OVERPASS_SERVERS[attempt % OVERPASS_SERVERS.length];
+    try {
+      const res = await fetch(server, {
+        method: 'POST',
+        headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: `data=${encodeURIComponent(areaQuery(lat, lon, radiusM))}`,
+      });
+      const text = await res.text();
+      if (res.ok && text.trimStart().startsWith('{')) {
+        const remark = (JSON.parse(text) as { remark?: string }).remark ?? '';
+        if (!/error/i.test(remark)) {
+          writeFileSync(file, text);
+          return new URL(server).host;
+        }
+        last = `${new URL(server).host}: ${remark.slice(0, 80)}`;
+      } else last = `${new URL(server).host}: HTTP ${res.status}`;
+    } catch (e) {
+      last = `${new URL(server).host}: ${(e as Error).message}`;
+    }
+    console.log(`  Overpass ${last}（待って取り直す）`);
+    if (attempt < OVERPASS_RETRY_MS.length) await new Promise((r) => setTimeout(r, OVERPASS_RETRY_MS[attempt]));
+  }
+  throw new Error(`Overpass から取れない（${last}）`);
 }
 
 /** 一覧の山の座標（facts.csv の最初の座標） */
