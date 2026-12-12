@@ -75,7 +75,7 @@ jobs:
           restore-keys: mountain-data-v1-
 
       # R2 に送る回は、作り終えた山をその都度送り、止められても次の回は R2 から続ける（鍵は Secrets から。試しの回は使わない）
-      # 監視: メモリ・ディスク・受信量を 30 秒ごとに出す（私用リポジトリでは、大きなファイルを落とし始めると runner が応答しなくなった）
+      # 監視: メモリ・ディスク・受信量・いちばん大きいプロセスを 5 秒ごとに出す（私用リポジトリでは、大きなファイルを落とし始めると runner が応答しなくなった）
       - name: 作る
         id: pipeline
         env:
@@ -85,7 +85,7 @@ jobs:
           R2_ACCOUNT_ID: ${{ steps.req.outputs.upload == 'true' && secrets.R2_ACCOUNT_ID || '' }}
           R2_BUCKET: ${{ steps.req.outputs.upload == 'true' && secrets.R2_BUCKET || '' }}
         run: |
-          (while true; do echo "[監視] $(date -u +%T) $(free -m | awk '/Mem/{print "メモリ 使用 "$3"MB 空き "$7"MB"}') $(df -m / | awk 'NR==2{print "ディスク 空き "$4"MB"}') 受信 $(awk '/eth0/{print int($2/1e6)"MB"}' /proc/net/dev) 負荷 $(cut -d' ' -f1 /proc/loadavg)"; sleep 30; done) &
+          (while true; do echo "[監視] $(date -u +%T) $(free -m | awk '/Mem/{print "メモリ 使用 "$3"MB 空き "$7"MB"}') $(df -m / | awk 'NR==2{print "ディスク 空き "$4"MB"}') 受信 $(awk '/eth0/{print int($2/1e6)"MB"}' /proc/net/dev) 負荷 $(cut -d' ' -f1 /proc/loadavg) 大きい $(ps -eo rss=,comm= --sort=-rss | head -1 | awk '{print $2" "int($1/1024)"MB"}')"; sleep 5; done) &
           npx tsx scripts/catalog/pipeline.ts
 
       - name: 次の回へ渡す
