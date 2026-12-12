@@ -50,10 +50,13 @@ const OVERPASS_RETRY_MS = [60_000, 120_000, 300_000, 600_000];
  * 1 座のまわりの OSM を Overpass から取って file に書く（Overpass の答えのまま）。取れなければ理由を投げる。
  * 時間切れで途中までの答え（remark に error）は失敗として扱う
  */
+/** ★ 前の山で取れたサーバーから始める（overpass-api.de が Actions から続けて断ると、山ごとに待つ時間が積み重なった） */
+let preferred = 0;
 export async function fetchArea(lat: number, lon: number, radiusM: number, file: string): Promise<string> {
   let last = '';
   for (let attempt = 0; attempt <= OVERPASS_RETRY_MS.length; attempt++) {
-    const server = OVERPASS_SERVERS[attempt % OVERPASS_SERVERS.length];
+    const i = (preferred + attempt) % OVERPASS_SERVERS.length;
+    const server = OVERPASS_SERVERS[i];
     try {
       const res = await fetch(server, {
         method: 'POST',
@@ -65,6 +68,7 @@ export async function fetchArea(lat: number, lon: number, radiusM: number, file:
         const remark = (JSON.parse(text) as { remark?: string }).remark ?? '';
         if (!/error/i.test(remark)) {
           writeFileSync(file, text);
+          preferred = i;
           return new URL(server).host;
         }
         last = `${new URL(server).host}: ${remark.slice(0, 80)}`;
