@@ -95,6 +95,19 @@ function r2Sync() {
       aws(['s3', 'sync', `s3://${R2_BUCKET}/mountains/v${R2_VERSION}`, mountains, '--exclude', 'index.json']);
       aws(['s3', 'sync', `s3://${R2_BUCKET}/pipeline`, PIPELINE_DIR]);
     },
+    /** 手元にある山をまとめて送る（cache から受け取って、まだ送っていない山） */
+    pushAll() {
+      aws([
+        's3',
+        'sync',
+        mountains,
+        `s3://${R2_BUCKET}/mountains/v${R2_VERSION}`,
+        '--exclude',
+        'index.json',
+        '--cache-control',
+        'public, max-age=86400',
+      ]);
+    },
     /** 作り終えた 1 座と記録を送る */
     push(q: string) {
       if (existsSync(r2MountainDir(q)))
@@ -217,6 +230,13 @@ async function main() {
       rmSync(r2MountainDir(m.q), { recursive: true, force: true });
       delete state.mountains[m.q];
     }
+  if (r2) {
+    // 作り終えたと記録してあるのに出力が手元にも R2 にも無い山は、作り直す（試しで作って cache にだけあった山の記録が R2 に入った）
+    for (const [q, st] of Object.entries(state.mountains))
+      if (st.status === 'done' && !existsSync(`${r2MountainDir(q)}/route.json`)) delete state.mountains[q];
+    r2.pushAll();
+    save();
+  }
   const todo = targets.filter((m) => !state.mountains[m.q]);
   console.log(`対象 ${targets.length} 座（作り終えた ${targets.length - todo.length}・残り ${todo.length}）`);
 
