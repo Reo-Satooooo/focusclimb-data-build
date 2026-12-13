@@ -20,13 +20,17 @@ export function tileXY(lon: number, lat: number, z: number) {
   return { x: ((lon + 180) / 360) * n, y: ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n };
 }
 
-/** 範囲を覆うタイルの番号 */
+/**
+ * 範囲を覆うタイルの番号。双一次補間は前後の画素を引くので、範囲のふちから 1 画素ぶん外まで含める
+ * （範囲のふちがタイルの端の半画素の中にあると、隣のタイルが要る。立山で格子の東の 1 列が欠けた）
+ */
 export function tilesFor(bbox: { west: number; east: number; south: number; north: number }, z: number) {
   const a = tileXY(bbox.west, bbox.north, z);
   const b = tileXY(bbox.east, bbox.south, z);
+  const px = 1 / 256;
   const out: { x: number; y: number }[] = [];
-  for (let x = Math.floor(a.x); x <= Math.floor(b.x); x++)
-    for (let y = Math.floor(a.y); y <= Math.floor(b.y); y++) out.push({ x, y });
+  for (let x = Math.floor(a.x - px); x <= Math.floor(b.x + px); x++)
+    for (let y = Math.floor(a.y - px); y <= Math.floor(b.y + px); y++) out.push({ x, y });
   return out;
 }
 
@@ -76,14 +80,23 @@ function decodePng(buf: Buffer) {
   return { w, h, bpp, data: out };
 }
 
-/** 1 つの層・ズームのタイルから、経度・緯度の標高を双一次補間で引く。無効値・タイルが無い所は NaN */
+/** 海（国土地理院が 404 を返したタイル・無効値）を 0m とみなす層。Copernicus の海も 0m なのと合わせる */
+const SEA_AS_ZERO: GsiLayer[] = ['dem_png'];
+const SEA_TILE = new Float32Array(256 * 256);
+
+/**
+ * 1 つの層・ズームのタイルから、経度・緯度の標高を双一次補間で引く。
+ * ★ dem_png（DEM10B）は海を 0m にする（島・海辺の山: 利尻山・羅臼岳・宮之浦岳）。DEM5A の無効値は NaN のまま（細かい格子は DEM10B で埋める）。
+ * 取っていないタイル（.404 の印も無い）は NaN のまま（取り忘れを検査で見つける）
+ */
 export function gsiSampler(layer: GsiLayer, z: number) {
+  const seaZero = SEA_AS_ZERO.includes(layer);
   const cache = new Map<string, Float32Array | null>();
   const tile = (x: number, y: number) => {
     const key = `${x}/${y}`;
     if (!cache.has(key)) {
       const f = tilePath(layer, z, x, y);
-      if (!existsSync(f)) cache.set(key, null);
+      if (!existsSync(f)) cache.set(key, seaZero && existsSync(`${f}.404`) ? SEA_TILE : null);
       else {
         const png = decodePng(readFileSync(f));
         const e = new Float32Array(256 * 256);
@@ -91,7 +104,7 @@ export function gsiSampler(layer: GsiLayer, z: number) {
           const o = i * png.bpp;
           const v = png.data[o] * 65536 + png.data[o + 1] * 256 + png.data[o + 2];
           const invalid = v === 2 ** 23 || (png.bpp === 4 && png.data[o + 3] === 0);
-          e[i] = invalid ? NaN : v < 2 ** 23 ? v * 0.01 : (v - 2 ** 24) * 0.01;
+          e[i] = invalid ? (seaZero ? 0 : NaN) : v < 2 ** 23 ? v * 0.01 : (v - 2 ** 24) * 0.01;
         }
         cache.set(key, e);
       }
