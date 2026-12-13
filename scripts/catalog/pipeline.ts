@@ -15,6 +15,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, 
 import { makeSatellite, type SatelliteOptions } from '../fetch-satellite';
 import { readWideRoutes, routeMountain } from './auto-route';
 import type { CatalogMountain } from './build-catalog';
+import { copyBundled } from './bundled-r2';
 import { R2_DIR, R2_VERSION, buildR2Mountain, r2MountainDir } from './build-r2';
 import { CATALOG_JSON } from './catalog-files';
 import { OVERPASS_GAP_MS, fetchArea } from './fetch-osm-areas';
@@ -28,7 +29,10 @@ export const STATE_JSON = `${PIPELINE_DIR}/state.json`;
 export type Request = {
   /** 作る山（Wikidata の Q）。"all" は一覧の山すべて（同梱の 6 座を除く） */
   mountains: 'all' | string[];
-  /** 同梱の 6 座も作る（試しで、手で作ったルートと比べるため。R2 には送らない） */
+  /**
+   * 同梱の 6 座も入れる。R2 に送る回（upload）は、アプリの手作りのデータをそのまま写して送る（玲央の決定 A、bundled-r2.ts）。
+   * 送らない回は、試しで自動のルートを作る（手で作ったルートと比べるため）
+   */
   includeBundled: boolean;
   /** 作り終えたら R2 に送る（玲央の「進めて」の後だけ true にする） */
   upload: boolean;
@@ -119,10 +123,15 @@ function r2Sync() {
   };
 }
 
-/** 依頼の山（"all" は同梱の 6 座を除く。同梱の山は includeBundled のときだけ） */
+/**
+ * 自動で作る山（"all" は同梱の 6 座を除く。同梱の山は includeBundled の試しの回だけ。
+ * R2 に送る回の同梱の山は、作らずにアプリのデータを写す）
+ */
 export const targetsOf = (req: Request, catalog: CatalogMountain[]) =>
   catalog.filter(
-    (m) => (req.mountains === 'all' ? !m.existing : req.mountains.includes(m.q)) && (!m.existing || req.includeBundled),
+    (m) =>
+      (req.mountains === 'all' ? !m.existing : req.mountains.includes(m.q)) &&
+      (!m.existing || (req.includeBundled && !req.upload)),
   );
 
 export const readJson = <T>(file: string, fallback: T): T =>
@@ -205,9 +214,6 @@ function summary(state: State, targets: CatalogMountain[], minutes: number) {
 async function main() {
   const t0 = Date.now();
   const req = JSON.parse(readFileSync(REQUEST_JSON, 'utf8')) as Request;
-  // 同梱の 6 座は試しで比べるためだけに作る。R2 には送らない
-  if (req.upload && req.includeBundled)
-    throw new Error('同梱の 6 座を作る回は R2 に送らない（upload か includeBundled を false に）');
   const catalog = JSON.parse(readFileSync(CATALOG_JSON, 'utf8')) as CatalogMountain[];
   const targets = targetsOf(req, catalog);
   mkdirSync(PIPELINE_DIR, { recursive: true });
@@ -222,7 +228,8 @@ async function main() {
   }
   const state = readJson<State>(STATE_JSON, { mountains: {}, regions: {}, runs: [] });
   const save = () => writeFileSync(STATE_JSON, JSON.stringify(state, null, 1));
-  // 同梱の 6 座はアプリの手作りのルートを使う（玲央の決定）。試しで作ったものが続きに残っていたら消す（R2 に送らない）
+  // 同梱の 6 座はアプリの手作りのルートを使う（玲央の決定）。試しで作ったものが続きに残っていたら消す。
+  // R2 に送る回は includeBundled を true にする（false だと写した 6 座も消え、一覧から落ちる。verify-pipeline が確かめる）
   if (!req.includeBundled)
     for (const m of catalog.filter((x) => x.existing)) {
       rmSync(r2MountainDir(m.q), { recursive: true, force: true });
@@ -234,6 +241,12 @@ async function main() {
     rmSync(`${OSM_GEOFABRIK}/${q}.json`, { force: true });
     delete state.mountains[q];
   }
+  // 同梱の 6 座を R2 に送る回は、アプリの手作りのデータをそのまま写す（玲央の決定 A。自動では作らない・記録 state には入れない）
+  if (req.includeBundled && req.upload)
+    for (const m of catalog.filter((x) => x.existing)) {
+      delete state.mountains[m.q];
+      console.log(`${m.q} ${m.names.en}: 同梱のデータを写した（${copyBundled(m).join('・')}）`);
+    }
   if (r2) {
     // 作り終えたと記録してあるのに出力が手元にも R2 にも無い山は、作り直す（試しで作って cache にだけあった山の記録が R2 に入った）
     for (const [q, st] of Object.entries(state.mountains))
