@@ -1,7 +1,12 @@
 {
- "note": "421 座の残り（396 座＋アラガツ山）を Overpass から 1 座ずつ取って作り、R2 に送る（玲央の決定 C、ADR-0011）。1 回は 300 分まで、続きは R2 から",
+ "note": "地形の無かった 3 座（アラガツ山・アララト山・バザルデュジ山）を GLO-90 で埋めて作り直す（歩行時間も GLO-90 で出す。玲央の決定 b、ADR-0012）",
  "mountains": "all",
  "includeBundled": false,
  "upload": true,
- "maxMinutes": 300
+ "maxMinutes": 60,
+ "redo": [
+  "Q203568",
+  "Q72303",
+  "Q725591"
+ ]
 }

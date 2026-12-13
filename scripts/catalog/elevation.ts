@@ -1,10 +1,13 @@
 /// <reference types="node" />
 /**
  * ルートに沿った標高（歩行時間の式のため）。Copernicus GLO-30 の 1 度四方のファイル（COG）から、範囲の分だけ読む（HTTP の Range）。
+ * GLO-30 の無い所は地形と同じく GLO-90（scripts/fetch-dem.ts の copernicusSource。アラガツ山などで歩行時間が出なかった）
  * 日本の山も含め、歩行時間の目安だけに使う（地図・3D の地形は今の前処理: 日本は国土地理院）
  */
 import { fromUrl } from 'geotiff';
 
+import { copernicusSource } from '../fetch-dem';
+import { copernicusUrl } from '../terrain-grid';
 import { type LatLon, meters } from './route-finder';
 
 const UA = 'focusclimb-data-script';
@@ -39,9 +42,7 @@ export async function elevationProfile(line: LatLon[]): Promise<[number, number]
   );
   const elev = new Array<number>(pts.length).fill(NaN);
   for (const [name, idx] of byTile) {
-    const tiff = await fromUrl(`https://copernicus-dem-30m.s3.amazonaws.com/${name}/${name}.tif`, {
-      headers: { 'User-Agent': UA },
-    });
+    const tiff = await fromUrl(copernicusUrl(await copernicusSource(name)), { headers: { 'User-Agent': UA } });
     const image = await tiff.getImage();
     const [ox, oy] = image.getOrigin();
     const [rx, ry] = image.getResolution();

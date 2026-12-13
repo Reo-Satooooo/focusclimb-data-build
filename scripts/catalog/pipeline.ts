@@ -34,6 +34,8 @@ export type Request = {
   upload: boolean;
   /** この分を過ぎたら次の山に進まずに止まる（Actions の 1 回は 6 時間まで） */
   maxMinutes: number;
+  /** 作り終えた山でも作り直す山（Wikidata の Q。直したあとに出力を作り直すとき） */
+  redo?: string[];
 };
 
 type MountainState = {
@@ -223,6 +225,10 @@ async function main() {
       rmSync(r2MountainDir(m.q), { recursive: true, force: true });
       delete state.mountains[m.q];
     }
+  for (const q of req.redo ?? []) {
+    rmSync(r2MountainDir(q), { recursive: true, force: true });
+    delete state.mountains[q];
+  }
   if (r2) {
     // 作り終えたと記録してあるのに出力が手元にも R2 にも無い山は、作り直す（試しで作って cache にだけあった山の記録が R2 に入った）
     for (const [q, st] of Object.entries(state.mountains))
