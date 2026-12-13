@@ -90,6 +90,13 @@ export function detailBbox(plan: GridPlan): Bbox | null {
 /** Copernicus の 1 枚から山の範囲だけを切り出したもの（.f32 と .json）。scripts/fetch-dem.ts が書く */
 export const copernicusCropPath = (mountainId: string, tile: string) => `data-raw/dem/${mountainId}/${tile}`;
 
+/** GLO-30 のタイル名から、同じ所の GLO-90 のタイル名（COG_10 → COG_30） */
+export const glo90Name = (tile30: string) => tile30.replace('_COG_10_', '_COG_30_');
+export const isGlo90 = (tile: string) => tile.includes('_COG_30_');
+/** タイルの置き場（AWS Open Data。GLO-30 は copernicus-dem-30m、GLO-90 は copernicus-dem-90m） */
+export const copernicusUrl = (tile: string) =>
+  `https://copernicus-dem-${isGlo90(tile) ? 90 : 30}m.s3.amazonaws.com/${tile}/${tile}.tif`;
+
 /** Copernicus GLO-30 のタイル名（1 度ごと。名前は南西の角） */
 export function copernicusTiles(bbox: Bbox): string[] {
   const out: string[] = [];

@@ -6,7 +6,15 @@
 import { existsSync, readFileSync } from 'node:fs';
 
 import { gsiSampler } from './gsi-tiles';
-import { DETAIL_BLEND, GRID, type GridPlan, copernicusCropPath, copernicusTiles, gsiLayers } from './terrain-grid';
+import {
+  DETAIL_BLEND,
+  GRID,
+  type GridPlan,
+  copernicusCropPath,
+  copernicusTiles,
+  gsiLayers,
+  isGlo90,
+} from './terrain-grid';
 
 export type Sampler = (lat: number, lon: number) => number;
 export type TerrainSource = { wide: Sampler; detail: Sampler; label: string };
@@ -30,7 +38,16 @@ export function readGsi(plan: GridPlan): { wide: Sampler; detail: Sampler; label
 /** Copernicus GLO-30: 山の範囲を切り出したもの（scripts/fetch-dem.ts）を読み、双一次補間で引く */
 export function readCopernicus(id: string, plan: GridPlan): { wide: Sampler; detail: Sampler; label: string } {
   const names = copernicusTiles(plan.bbox);
-  type Crop = { data: Float32Array; w: number; h: number; west: number; north: number; rx: number; ry: number };
+  type Crop = {
+    tile: string;
+    data: Float32Array;
+    w: number;
+    h: number;
+    west: number;
+    north: number;
+    rx: number;
+    ry: number;
+  };
   const crops: Crop[] = [];
   for (const name of names) {
     const f = copernicusCropPath(id, name);
@@ -65,7 +82,8 @@ export function readCopernicus(id: string, plan: GridPlan): { wide: Sampler; det
   return {
     wide: sample,
     detail: sample,
-    label: `Copernicus DEM GLO-30（${names.map((n) => n.slice(22, 36)).join('・')}）を加工`,
+    // GLO-30 の無い所を GLO-90 で埋めたときは、出典の名前にも GLO-90 を出す（scripts/fetch-dem.ts の copernicusSource）
+    label: `Copernicus DEM ${crops.some((c) => isGlo90(c.tile)) ? (crops.every((c) => isGlo90(c.tile)) ? 'GLO-90' : 'GLO-30・GLO-90') : 'GLO-30'}（${crops.map((c) => `${c.tile.slice(22, 36)}${isGlo90(c.tile) ? ' 90m' : ''}`).join('・')}）を加工`,
   };
 }
 

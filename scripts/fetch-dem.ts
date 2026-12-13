@@ -19,7 +19,9 @@ import {
   type GridPlan,
   copernicusCropPath,
   copernicusTiles,
+  copernicusUrl,
   detailBbox,
+  glo90Name,
   gsiLayers,
   planGrid,
 } from './terrain-grid';
@@ -36,12 +38,26 @@ async function get(url: string, file: string): Promise<'ok' | 'missing'> {
   return 'ok';
 }
 
+/**
+ * ★ GLO-30 のタイルが公開されていない所（アルメニア・アゼルバイジャン。AWS で 404）だけ GLO-90 のタイルを使う。
+ * GLO-30 がある所は GLO-30 のまま。出典は src/i18n/attributions.ts の COPERNICUS_90_*
+ */
+export async function copernicusSource(tile30: string): Promise<string> {
+  if (existsSync(`${RAW}/dem/${tile30}.tif`)) return tile30;
+  const head = (t: string) =>
+    fetch(copernicusUrl(t), { method: 'HEAD', headers: { 'User-Agent': UA } }).then((r) => r.status);
+  if ((await head(tile30)) !== 404) return tile30;
+  const tile90 = glo90Name(tile30);
+  if ((await head(tile90)) === 200) return tile90;
+  return tile30;
+}
+
 /** Copernicus の 1 枚から、範囲（と補間のための 2 画素の余白）だけを読み、Float32 の生のデータと位置の JSON にする */
 async function cropCopernicus(tile: string, bbox: Bbox, out: string) {
   const local = `${RAW}/dem/${tile}.tif`;
   const tiff = existsSync(local)
     ? await fromFile(local)
-    : await fromUrl(`https://copernicus-dem-30m.s3.amazonaws.com/${tile}/${tile}.tif`, {
+    : await fromUrl(copernicusUrl(tile), {
         headers: { 'User-Agent': UA },
       });
   const image = await tiff.getImage();
@@ -95,8 +111,9 @@ export async function fetchDem(id: string, source: 'gsi' | 'copernicus', plan: G
       for (const t of copernicusTiles(plan.bbox)) {
         const out = copernicusCropPath(m.id, t);
         if (existsSync(`${out}.json`)) continue;
-        await cropCopernicus(t, plan.bbox, out);
-        console.log(`${m.id}: ${t} の範囲を読んだ`);
+        const tile = await copernicusSource(t);
+        await cropCopernicus(tile, plan.bbox, out);
+        console.log(`${m.id}: ${tile} の範囲を読んだ`);
       }
     }
   }
