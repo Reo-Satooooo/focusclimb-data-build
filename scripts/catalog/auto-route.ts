@@ -16,7 +16,8 @@ import { walkMinutesDin } from './walk-time';
 
 const ROUTES_CSV = 'docs/design/scale-300/routes.csv';
 
-export type WideRoute = { q: string; maxGoalM: number };
+/** 道を遠くまで探す山。noTrail: 道の無い山（大きな車道も取り、道の終わりで止める。玲央の決定） */
+export type WideRoute = { q: string; maxGoalM: number; noTrail?: boolean };
 export const readWideRoutes = () =>
   (JSON.parse(readFileSync('scripts/catalog/review.json', 'utf8')) as { wideRoute: WideRoute[] }).wideRoute;
 
@@ -27,7 +28,8 @@ export const readWideRoutes = () =>
 export async function routeMountain(m: CatalogMountain, osmFile: string, wide: WideRoute[]) {
   const elements = JSON.parse(readFileSync(osmFile, 'utf8')).elements;
   const fixed = m.start ? { lat: m.start.lat, lon: m.start.lon, name: m.start.name } : undefined;
-  const r = findRoute(elements, m.coord, wide.find((w) => w.q === m.q)?.maxGoalM, fixed);
+  const w = wide.find((x) => x.q === m.q);
+  const r = findRoute(elements, m.coord, w?.maxGoalM, fixed, w?.noTrail);
   let walkMinutes: number | null = null;
   if (r.line) {
     try {

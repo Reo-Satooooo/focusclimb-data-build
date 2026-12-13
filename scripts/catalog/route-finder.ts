@@ -65,6 +65,19 @@ export function meters(a: LatLon, b: LatLon): number {
 
 const TRAIL = new Set(['path', 'footway', 'steps', 'bridleway', 'pedestrian']);
 const ROAD = new Set(['unclassified', 'tertiary', 'service', 'secondary', 'living_street']);
+/**
+ * ★ 道の無い山（review.json の wideRoute の noTrail）だけ、大きな車道・住宅地の道も歩ける車道として使う
+ * （ふつうの山の OSM にはこれらの道を取っていない。いちばん近い道まで届かせるため）
+ */
+const NO_TRAIL_ROAD = new Set([
+  'primary',
+  'primary_link',
+  'secondary_link',
+  'tertiary_link',
+  'trunk',
+  'residential',
+  'road',
+]);
 const SAC: Record<string, number> = {
   hiking: 1,
   mountain_hiking: 1.1,
@@ -76,12 +89,12 @@ const SAC: Record<string, number> = {
 const ALPINE = new Set(['alpine_hiking', 'demanding_alpine_hiking', 'difficult_alpine_hiking']);
 
 /** 道の重み（1 m あたり）。歩けない道は null */
-function wayFactor(tags: Record<string, string>, inRelation: boolean): number | null {
+function wayFactor(tags: Record<string, string>, inRelation: boolean, noTrail = false): number | null {
   const hw = tags.highway;
   if (!hw) return null;
   const access = tags.foot ?? tags.access;
   if (access === 'no' || access === 'private') return null;
-  let f = TRAIL.has(hw) ? 1 : hw === 'track' ? 1.3 : ROAD.has(hw) ? 3 : null;
+  let f = TRAIL.has(hw) ? 1 : hw === 'track' ? 1.3 : ROAD.has(hw) || (noTrail && NO_TRAIL_ROAD.has(hw)) ? 3 : null;
   if (f === null) return null;
   f *= SAC[tags.sac_scale] ?? 1;
   if (tags.via_ferrata_scale || tags.climbing) f *= 3;
@@ -105,15 +118,22 @@ function startKind(tags: Record<string, string> = {}): StartKind | null {
   return null;
 }
 
+/** 道の無い山で、いちばん遠い端から始めるときの道のりのいちばん短い長さ */
+const NO_TRAIL_MIN_M = 100;
+
 /** ゴールを試す道の網の島の数 */
 const GOAL_TRIES = 6;
 
-/** maxGoalM: ゴールにしてよい山頂からの距離（ふつう 10km。道の無い山は広く取ったデータで 30km）。fixedStart: 決めたスタート */
+/**
+ * maxGoalM: ゴールにしてよい山頂からの距離（ふつう 10km。道の無い山は広く取ったデータで 30〜50km）。fixedStart: 決めたスタート。
+ * noTrail: 道の無い山（玲央の決定: 国の最高地点なので外さず、道の終わりで止める）。大きな車道も使い、短い道の網でもよい
+ */
 export function findRoute(
   elements: OsmElement[],
   wikidata: LatLon,
   maxGoalM = 10_000,
   fixedStart?: FixedStart,
+  noTrail = false,
 ): AutoRoute {
   const nodes = new Map<number, LatLon>();
   const ways = elements.filter((e): e is OsmWay => e.type === 'way');
@@ -146,9 +166,9 @@ export function findRoute(
   const roadNodes = new Set<number>();
   const trailNodes = new Set<number>();
   for (const w of ways) {
-    const f = wayFactor(w.tags ?? {}, relWays.has(w.id));
+    const f = wayFactor(w.tags ?? {}, relWays.has(w.id), noTrail);
     if (f === null) continue;
-    const road = ROAD.has(w.tags!.highway);
+    const road = ROAD.has(w.tags!.highway) || NO_TRAIL_ROAD.has(w.tags!.highway);
     for (let i = 1; i < w.nodes.length; i++) {
       const a = w.nodes[i - 1];
       const b = w.nodes[i];
@@ -322,10 +342,11 @@ export function findRoute(
       }
     }
     // 最後の手段: 道の網のいちばん遠い端（30km まで）から始める（登山口のタグが無い。確かめが要る）
+    // ★ 道の無い山は、ゴールの道が短くても（100m から）その端から始める
     if (!chosen && !fixedStart) {
       const far = reached
         .map((id) => ({ id, len: pathLen(id) }))
-        .filter((c) => c.len >= 1000 && c.len <= 30_000)
+        .filter((c) => c.len >= (noTrail ? NO_TRAIL_MIN_M : 1000) && c.len <= 30_000)
         .sort((a, b) => b.len - a.len)[0];
       if (far) chosen = { id: far.id, kind: 'networkEnd', at: nodes.get(far.id)!, len: far.len };
     }
@@ -343,7 +364,12 @@ export function findRoute(
       if (p.edge.road) roadLen += p.edge.len;
       cur = p.from;
     }
-    const lengthM = chosen.len;
+    // ★ 道の無い山で決めたスタートが道の網から離れているときは、決めたスタートから歩き始める（ヴィリンギリ島: 船着き場と山頂側の道の点が同じで、線が 1 点になった）
+    let lengthM = chosen.len;
+    if (noTrail && fixedStart && meters(fixedStart, chosen.at) > 20) {
+      line.unshift({ lat: fixedStart.lat, lon: fixedStart.lon });
+      lengthM += meters(fixedStart, chosen.at);
+    }
     const usedRelations = [...new Set(wayIds.flatMap((w) => relWays.get(w) ?? []))];
 
     // 5. 確かめが要る印
@@ -366,7 +392,7 @@ export function findRoute(
       status: flags.some((f) => f !== 'alpine') ? 'review' : 'ok',
       summit,
       goal: { ...goalNode, kind: goalKind, metersToSummit: Math.round(goalD) },
-      start: { ...chosen.at, kind: chosen.kind, name: chosen.name },
+      start: { ...line[0], kind: chosen.kind, name: chosen.name },
       line,
       wayIds,
       lengthM: Math.round(lengthM),

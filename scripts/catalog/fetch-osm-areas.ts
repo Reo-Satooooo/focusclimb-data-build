@@ -18,11 +18,14 @@ const WAIT_MS = 12_000;
 // 車道は登山口へつなぐ分だけ（service・secondary などは数が多く重いので取らない）
 const HIGHWAYS = 'path|footway|track|steps|bridleway|pedestrian|unclassified|tertiary';
 
-export function areaQuery(lat: number, lon: number, radiusM = AREA_RADIUS_M): string {
+/** ★ 道の無い山（noTrail）だけ、大きな車道・住宅地の道も取る（いちばん近い道まで届かせる。高速道路は歩けないので取らない） */
+const NO_TRAIL_HIGHWAYS = `${HIGHWAYS}|service|secondary|primary|trunk|residential|living_street|road|primary_link|secondary_link|tertiary_link`;
+
+export function areaQuery(lat: number, lon: number, radiusM = AREA_RADIUS_M, noTrail = false): string {
   const a = `(around:${radiusM},${lat},${lon})`;
   return `[out:json][timeout:${radiusM > AREA_RADIUS_M ? 600 : 180}];
 (
-  way["highway"~"^(${HIGHWAYS})$"]${a};
+  way["highway"~"^(${noTrail ? NO_TRAIL_HIGHWAYS : HIGHWAYS})$"]${a};
   relation["route"~"^(hiking|foot|mountain_hiking)$"]${a};
   node["highway"~"^(trailhead|bus_stop)$"]${a};
   node["railway"~"^(station|halt)$"]${a};
@@ -52,7 +55,13 @@ const OVERPASS_RETRY_MS = [60_000, 120_000, 300_000, 600_000];
  */
 /** ★ 前の山で取れたサーバーから始める（overpass-api.de が Actions から続けて断ると、山ごとに待つ時間が積み重なった） */
 let preferred = 0;
-export async function fetchArea(lat: number, lon: number, radiusM: number, file: string): Promise<string> {
+export async function fetchArea(
+  lat: number,
+  lon: number,
+  radiusM: number,
+  file: string,
+  noTrail = false,
+): Promise<string> {
   let last = '';
   for (let attempt = 0; attempt <= OVERPASS_RETRY_MS.length; attempt++) {
     const i = (preferred + attempt) % OVERPASS_SERVERS.length;
@@ -61,7 +70,7 @@ export async function fetchArea(lat: number, lon: number, radiusM: number, file:
       const res = await fetch(server, {
         method: 'POST',
         headers: { 'User-Agent': UA, 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: `data=${encodeURIComponent(areaQuery(lat, lon, radiusM))}`,
+        body: `data=${encodeURIComponent(areaQuery(lat, lon, radiusM, noTrail))}`,
       });
       const text = await res.text();
       if (res.ok && text.trimStart().startsWith('{')) {

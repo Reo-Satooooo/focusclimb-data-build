@@ -144,6 +144,9 @@ async function processMountain(m: CatalogMountain, regions: string[], osmSeconds
     t = Date.now();
     const res = await buildR2Mountain(m, m.walkMinutesOverride ?? null);
     s.seconds.terrain = seconds(t);
+    // ルートの線が作れていない（2 点より少ない）のはルートの段の失敗（ヴィリンギリ島が地形の段の失敗と記録されていた）
+    if (res === 'no-route')
+      return { ...s, status: 'failed', step: 'route', reason: `ルートの線が 2 点より少ない（${route.lengthM ?? 0}m）` };
     if (res !== 'built' && res !== 'skip') return { ...s, status: 'failed', step: 'terrain', reason: res };
   } catch (e) {
     return { ...s, status: 'failed', step: s.seconds.route ? 'terrain' : 'route', reason: (e as Error).message };
@@ -225,8 +228,10 @@ async function main() {
       rmSync(r2MountainDir(m.q), { recursive: true, force: true });
       delete state.mountains[m.q];
     }
+  // 作り直す山は、OSM も取り直す（道の無い山は取る範囲・道の種類を変えた）
   for (const q of req.redo ?? []) {
     rmSync(r2MountainDir(q), { recursive: true, force: true });
+    rmSync(`${OSM_GEOFABRIK}/${q}.json`, { force: true });
     delete state.mountains[q];
   }
   if (r2) {
@@ -260,6 +265,11 @@ async function main() {
 
   // 山ごとに Overpass から取る（同時に 1 つ。取ったら間をあける）。前の回で取れている山（osm-geofabrik/<Q>.json）は取り直さない
   const radiusOf = radiusReader();
+  const noTrail = new Set(
+    readWideRoutes()
+      .filter((w) => w.noTrail)
+      .map((w) => w.q),
+  );
   mkdirSync(OSM_GEOFABRIK, { recursive: true });
   for (const m of todo) {
     if (over()) break;
@@ -268,7 +278,7 @@ async function main() {
     const t = Date.now();
     if (!existsSync(file)) {
       try {
-        source = await fetchArea(m.coord.lat, m.coord.lon, radiusOf(m.q), file);
+        source = await fetchArea(m.coord.lat, m.coord.lon, radiusOf(m.q), file, noTrail.has(m.q));
       } catch (e) {
         state.mountains[m.q] = {
           status: 'failed',
