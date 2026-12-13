@@ -9,9 +9,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { CATALOG_JSON, RAW_CATALOG } from './catalog-files';
 import type { CatalogMountain } from './build-catalog';
-import { elevationProfile } from './elevation';
+import { elevationProfile, elevationSampler } from './elevation';
 import { OSM_GEOFABRIK } from './fetch-osm-geofabrik';
-import { findRoute } from './route-finder';
+import { findRoute, type LatLon, type OsmElement } from './route-finder';
 import { walkMinutesDin } from './walk-time';
 
 const ROUTES_CSV = 'docs/design/scale-300/routes.csv';
@@ -29,7 +29,11 @@ export async function routeMountain(m: CatalogMountain, osmFile: string, wide: W
   const elements = JSON.parse(readFileSync(osmFile, 'utf8')).elements;
   const fixed = m.start ? { lat: m.start.lat, lon: m.start.lon, name: m.start.name } : undefined;
   const w = wide.find((x) => x.q === m.q);
-  const r = findRoute(elements, m.coord, w?.maxGoalM, fixed, w?.noTrail);
+  // 標高でゴール・出発点を選ぶ（道の点と山頂の標高。読めなければ標高を見ずに選ぶ）
+  const pts: LatLon[] = [m.coord];
+  for (const e of elements as OsmElement[]) if (e.type === 'way') for (const g of e.geometry ?? []) if (g) pts.push(g);
+  const elevAt = await elevationSampler(pts).catch(() => undefined);
+  const r = findRoute(elements, m.coord, w?.maxGoalM, fixed, w?.noTrail, elevAt);
   let walkMinutes: number | null = null;
   if (r.line) {
     try {

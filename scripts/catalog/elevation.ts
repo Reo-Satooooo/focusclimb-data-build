@@ -67,3 +67,49 @@ export async function elevationProfile(line: LatLon[]): Promise<[number, number]
   });
   return pts.map((p, i) => [p.d, smooth[i]]);
 }
+
+/**
+ * 範囲の標高をまとめて読み、点の標高を返す関数にする（ルートのゴール・出発点を標高で選ぶため。route-finder.ts の findRoute）。
+ * 読めないタイル（海など）の点は NaN
+ */
+export async function elevationSampler(points: LatLon[]): Promise<(p: LatLon) => number> {
+  const byTile = new Map<string, LatLon[]>();
+  for (const p of points) {
+    const name = tileName(p.lat, p.lon);
+    (byTile.get(name) ?? byTile.set(name, []).get(name)!).push(p);
+  }
+  const grids = new Map<
+    string,
+    { ox: number; oy: number; rx: number; ry: number; x0: number; y0: number; w: number; h: number; data: Float32Array }
+  >();
+  for (const [name, ps] of byTile) {
+    try {
+      const tiff = await fromUrl(copernicusUrl(await copernicusSource(name)), { headers: { 'User-Agent': UA } });
+      const image = await tiff.getImage();
+      const [ox, oy] = image.getOrigin();
+      const [rx, ry] = image.getResolution();
+      // 点が多い（10 万を超える）ので、Math.min(...) を使わずに範囲を出す
+      let [xMin, xMax, yMin, yMax] = [Infinity, -Infinity, Infinity, -Infinity];
+      for (const p of ps) {
+        const x = (p.lon - ox) / rx;
+        const y = (p.lat - oy) / ry;
+        [xMin, xMax, yMin, yMax] = [Math.min(xMin, x), Math.max(xMax, x), Math.min(yMin, y), Math.max(yMax, y)];
+      }
+      const x0 = Math.max(0, Math.floor(xMin) - 1);
+      const y0 = Math.max(0, Math.floor(yMin) - 1);
+      const x1 = Math.min(image.getWidth(), Math.ceil(xMax) + 2);
+      const y1 = Math.min(image.getHeight(), Math.ceil(yMax) + 2);
+      const [data] = (await image.readRasters({ window: [x0, y0, x1, y1] })) as unknown as Float32Array[];
+      grids.set(name, { ox, oy, rx, ry, x0, y0, w: x1 - x0, h: y1 - y0, data });
+    } catch {
+      // 海などでタイルが無い所は NaN（標高を使わずに選ぶ）
+    }
+  }
+  return (p) => {
+    const g = grids.get(tileName(p.lat, p.lon));
+    if (!g) return NaN;
+    const x = Math.round((p.lon - g.ox) / g.rx - g.x0 - 0.5);
+    const y = Math.round((p.lat - g.oy) / g.ry - g.y0 - 0.5);
+    return x < 0 || y < 0 || x >= g.w || y >= g.h ? NaN : g.data[y * g.w + x];
+  };
+}

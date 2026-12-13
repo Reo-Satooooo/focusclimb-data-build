@@ -6,6 +6,9 @@
  *  4. 登山口: highway=trailhead → バス停・駅・ロープウェイ → 駐車場 → 山小屋 → 車道と小道の交わる所 の順に探し、
  *     いちばん良い種類の中で、道のりが 1.5〜30km でいちばん重みの少ないもの
  *  5. 確かめが要る印（flags）を付ける
+ * 標高（elevAt）を渡すと、道の終わりのゴールは「山頂までの残りの登りと距離」のいちばん少ない点にし、出発点はゴールより低い所から選ぶ。
+ * ゴールが山頂の近く（1km 以内・高さの差 150m 未満）なら山頂まで線をのばし、車道の分かれ目からの車道の多いルートは登山道の入口から始める
+ * （round11: 谷の道で終わる・下るルートと、山頂の少し手前で切れるルートを直す）
  * 純粋な関数だけ（取得は fetch-osm-areas.ts、実行は auto-route.ts）
  */
 export type LatLon = { lat: number; lon: number };
@@ -40,7 +43,8 @@ export type RouteFlag =
   | 'short' // 2km より短い
   | 'alpine' // 難しい道（sac_scale が alpine_hiking 以上・via_ferrata）を通る
   | 'roadHeavy' // 車道が 3 割以上
-  | 'summitFar'; // ゴールが山頂から 80m 以上離れている
+  | 'summitFar' // ゴールが山頂から 80m 以上離れている
+  | 'summitLink'; // 道の終わりから山頂まで、道の無い所を線でつないだ
 
 export type AutoRoute = {
   status: 'ok' | 'review' | 'failed';
@@ -123,6 +127,20 @@ const NO_TRAIL_MIN_M = 100;
 
 /** ゴールを試す道の網の島の数 */
 const GOAL_TRIES = 6;
+/** ★ 道の終わりのゴールの選び方: 山頂までの残りの登り 1m を水平の何 m と見るか（DIN の式: 1 時間で 300m 登る・4km 歩く） */
+const CLIMB_AS_M = 13;
+/** ★ そのゴールを探す範囲: いちばん近い道の点の距離のこの倍まで */
+const GOAL_SEARCH_RATIO = 1.5;
+/** ★ 出発点はゴールよりこれだけ低い所から（標高の分かる所だけ。谷の道で終わる・下るルートを作らない） */
+const START_BELOW_GOAL_M = 50;
+/** ★ 山頂まで線をのばす: 道の終わりから山頂までこの距離・高さの差まで（道の無い所を線でつなぐ） */
+const LINK_MAX_M = 1000;
+const LINK_MAX_CLIMB_M = 150;
+/** 山頂の点が道の終わりよりこれ以上低ければ、山頂の座標が怪しいので線をのばさない（下ってつなぐことになる） */
+const LINK_MAX_DROP_M = 30;
+/** ★ 車道の分かれ目から始まる車道の多いルートは、始めの車道を切って登山道の入口から（残りがこの長さ以上・切る所の 7 割以上が車道のとき） */
+const TRIM_MIN_LEFT_M = 1000;
+const TRIM_ROAD_SHARE = 0.7;
 
 /**
  * maxGoalM: ゴールにしてよい山頂からの距離（ふつう 10km。道の無い山は広く取ったデータで 30〜50km）。fixedStart: 決めたスタート。
@@ -134,6 +152,7 @@ export function findRoute(
   maxGoalM = 10_000,
   fixedStart?: FixedStart,
   noTrail = false,
+  elevAt?: (p: LatLon) => number,
 ): AutoRoute {
   const nodes = new Map<number, LatLon>();
   const ways = elements.filter((e): e is OsmWay => e.type === 'way');
@@ -157,6 +176,9 @@ export function findRoute(
   const summit = peak
     ? { lat: peak.p.lat, lon: peak.p.lon, source: 'osm' as const, name: peak.p.tags?.name }
     : { ...wikidata, source: 'wikidata' as const };
+  // 標高（分からない点は NaN）
+  const elev = (p: LatLon) => (elevAt ? elevAt(p) : NaN);
+  const summitE = elev(summit);
 
   // 道の網
   type Edge = { to: number; len: number; cost: number; way: number; road: boolean };
@@ -208,8 +230,28 @@ export function findRoute(
     const k = island.get(id)!;
     if (d < (bestOfIsland.get(k)?.d ?? Infinity)) bestOfIsland.set(k, { id, d });
   }
-  const goals = [...bestOfIsland.values()].sort((a, b) => a.d - b.d);
-  if (!goals.length || goals[0].d > maxGoalM)
+  let goals = [...bestOfIsland.values()].sort((a, b) => a.d - b.d);
+  // 山頂の近く（150m 以内）に道が無ければ、残りの登りと距離のいちばん少ない点をゴールにする（いちばん近い点は谷の道のことがある）
+  if (goals.length && goals[0].d > 150 && Number.isFinite(summitE)) {
+    const effort = (id: number, d: number) => {
+      const e = elev(nodes.get(id)!);
+      return d + CLIMB_AS_M * Math.max(0, summitE - (Number.isFinite(e) ? e : -Infinity));
+    };
+    const bestEffort = new Map<number, { id: number; d: number; effort: number }>();
+    // 探すのは、いちばん近い道の点の 1.5 倍（少なくとも +500m）まで（遠くの高い道は隣の山のことがある: アイガーでメンヒの側の道を選んだ）
+    const near = Math.min(maxGoalM, Math.max(goals[0].d * GOAL_SEARCH_RATIO, goals[0].d + 500));
+    for (const id of pool) {
+      const d = meters(nodes.get(id)!, summit);
+      if (d > near) continue;
+      const x = effort(id, d);
+      const k = island.get(id)!;
+      if (x < (bestEffort.get(k)?.effort ?? Infinity)) bestEffort.set(k, { id, d, effort: x });
+    }
+    // 標高で選んだゴールから作れなければ、前と同じく近い順のゴールも試す（箱根山）
+    if (bestEffort.size)
+      goals = [...[...bestEffort.values()].sort((a, b) => a.effort - b.effort).slice(0, GOAL_TRIES), ...goals];
+  }
+  if (!goals.length || Math.min(...goals.map((g) => g.d)) > maxGoalM)
     return {
       status: 'failed',
       reason: `山頂から ${Math.round(goals[0]?.d ?? Infinity)}m 以内に道が無い`,
@@ -217,7 +259,7 @@ export function findRoute(
       flags: [],
     };
   let last: AutoRoute | null = null;
-  for (const g of goals.filter((x) => x.d <= maxGoalM).slice(0, GOAL_TRIES)) {
+  for (const g of goals.filter((x) => x.d <= maxGoalM).slice(0, 2 * GOAL_TRIES)) {
     const r = routeFrom(g.id, g.d);
     if (r.status !== 'failed') return r;
     last = r;
@@ -312,6 +354,12 @@ export function findRoute(
     for (const id of reached)
       if (roadNodes.has(id) && trailNodes.has(id)) cands.push({ id, kind: 'roadJunction', at: nodes.get(id)! });
 
+    // 出発点はゴールより低い所（標高の分からない点は外さない）
+    const goalE = elev(nodes.get(goalId)!);
+    const below = (p: LatLon) => {
+      const e = elev(p);
+      return !Number.isFinite(e) || !Number.isFinite(goalE) || e <= goalE - START_BELOW_GOAL_M;
+    };
     let chosen: (Cand & { len: number }) | null = null;
     if (fixedStart) {
       // 決めたスタート: 道のりの長さの決まり（1.5km 以上）は使わない（低い国は短くてよい）
@@ -330,39 +378,70 @@ export function findRoute(
         };
       chosen = { id: best, kind: 'fixed', name: fixedStart.name, at: nodes.get(best)!, len: pathLen(best) };
     }
-    for (const kind of chosen ? [] : START_ORDER) {
-      const ok = cands
-        .filter((c) => c.kind === kind)
-        .map((c) => ({ ...c, len: pathLen(c.id) }))
-        .filter((c) => c.len >= 1500 && c.len <= 30_000 && meters(c.at, summit) >= 1000)
-        .sort((a, b) => dist.get(a.id)! - dist.get(b.id)!);
-      if (ok.length) {
-        chosen = ok[0];
-        break;
+    // ゴールより低い出発点が無ければ、前と同じく標高を見ずに選ぶ
+    for (const low of [true, false]) {
+      for (const kind of chosen ? [] : START_ORDER) {
+        const ok = cands
+          .filter((c) => c.kind === kind && (!low || below(nodes.get(c.id)!)))
+          .map((c) => ({ ...c, len: pathLen(c.id) }))
+          .filter((c) => c.len >= 1500 && c.len <= 30_000 && meters(c.at, summit) >= 1000)
+          .sort((a, b) => dist.get(a.id)! - dist.get(b.id)!);
+        if (ok.length) {
+          chosen = ok[0];
+          break;
+        }
       }
-    }
-    // 最後の手段: 道の網のいちばん遠い端（30km まで）から始める（登山口のタグが無い。確かめが要る）
-    // ★ 道の無い山は、ゴールの道が短くても（100m から）その端から始める
-    if (!chosen && !fixedStart) {
-      const far = reached
-        .map((id) => ({ id, len: pathLen(id) }))
-        .filter((c) => c.len >= (noTrail ? NO_TRAIL_MIN_M : 1000) && c.len <= 30_000)
-        .sort((a, b) => b.len - a.len)[0];
-      if (far) chosen = { id: far.id, kind: 'networkEnd', at: nodes.get(far.id)!, len: far.len };
+      // 最後の手段: 道の網のいちばん遠い端（30km まで）から始める（登山口のタグが無い。確かめが要る）
+      // ★ 道の無い山は、ゴールの道が短くても（100m から）その端から始める
+      if (!chosen && !fixedStart) {
+        const far = reached
+          .filter((id) => !low || below(nodes.get(id)!))
+          .map((id) => ({ id, len: pathLen(id) }))
+          .filter((c) => c.len >= (noTrail ? NO_TRAIL_MIN_M : 1000) && c.len <= 30_000)
+          .sort((a, b) => b.len - a.len)[0];
+        if (far) chosen = { id: far.id, kind: 'networkEnd', at: nodes.get(far.id)!, len: far.len };
+      }
+      if (chosen) break;
     }
     if (!chosen) return { status: 'failed', reason: '1〜30km の所に登山口も道の端も無い', summit, flags: [] };
 
     // 経路（登山口 → ゴール）
-    const line: LatLon[] = [];
+    let ids: number[] = [chosen.id];
+    for (let cur = chosen.id; prev.has(cur); ) ids.push((cur = prev.get(cur)!.from));
+    const edgeTo = (i: number) => prev.get(ids[i])!.edge; // ids[i] → ids[i + 1]
+    // 車道の分かれ目からの車道の多いルートは、始めの車道を切って、その後（登山道の入口）から始める。
+    // 切るのは、残りが 1km 以上で、切る所の 7 割以上が車道の、いちばん先の車道の終わりまで
+    if (chosen.kind === 'roadJunction') {
+      const lens = ids.slice(0, -1).map((_, i) => edgeTo(i).len);
+      const total = lens.reduce((a, b) => a + b, 0);
+      const roadTotal = lens.reduce((a, l, i) => a + (edgeTo(i).road ? l : 0), 0);
+      if (total > 0 && roadTotal / total > 0.3) {
+        let cut = 0;
+        for (let i = 0, at = 0, road = 0; i < lens.length; at += lens[i], i++) {
+          if (edgeTo(i).road) road += lens[i];
+          const next = i + 1 < lens.length ? !edgeTo(i + 1).road : true;
+          if (
+            edgeTo(i).road &&
+            next &&
+            total - at - lens[i] >= TRIM_MIN_LEFT_M &&
+            road >= TRIM_ROAD_SHARE * (at + lens[i])
+          )
+            cut = i + 1;
+        }
+        if (cut > 0) {
+          const id = ids[cut];
+          chosen = { id, kind: 'roadJunction', at: nodes.get(id)!, len: pathLen(id) };
+          ids = ids.slice(cut);
+        }
+      }
+    }
+    const line: LatLon[] = ids.map((id) => nodes.get(id)!);
     const wayIds: number[] = [];
     let roadLen = 0;
-    for (let cur = chosen.id; ; ) {
-      line.push(nodes.get(cur)!);
-      const p = prev.get(cur);
-      if (!p) break;
-      if (wayIds[wayIds.length - 1] !== p.edge.way) wayIds.push(p.edge.way);
-      if (p.edge.road) roadLen += p.edge.len;
-      cur = p.from;
+    for (let i = 0; i < ids.length - 1; i++) {
+      const e = edgeTo(i);
+      if (wayIds[wayIds.length - 1] !== e.way) wayIds.push(e.way);
+      if (e.road) roadLen += e.len;
     }
     // ★ 道の無い山で決めたスタートが道の網から離れているときは、決めたスタートから歩き始める（ヴィリンギリ島: 船着き場と山頂側の道の点が同じで、線が 1 点になった）
     let lengthM = chosen.len;
@@ -372,9 +451,26 @@ export function findRoute(
     }
     const usedRelations = [...new Set(wayIds.flatMap((w) => relWays.get(w) ?? []))];
 
+    // 道の終わりが山頂の近く（1km 以内・高さの差 150m 未満）なら、山頂まで線をのばす（道の無い山は道の終わりで止める。山頂の方が低ければのばさない）
+    let kind: 'summit' | 'trailEnd' = goalKind;
+    let linked = false;
+    const climbLeft = summitE - goalE;
+    if (
+      !noTrail &&
+      goalD > 80 &&
+      goalD <= LINK_MAX_M &&
+      (Number.isFinite(climbLeft) ? climbLeft < LINK_MAX_CLIMB_M && climbLeft > -LINK_MAX_DROP_M : goalD <= 150)
+    ) {
+      line.push({ lat: summit.lat, lon: summit.lon });
+      lengthM += goalD;
+      kind = 'summit';
+      linked = true;
+    }
+
     // 5. 確かめが要る印
     const flags: RouteFlag[] = [];
-    if (goalKind === 'trailEnd') flags.push('trailEnd');
+    if (kind === 'trailEnd') flags.push('trailEnd');
+    if (linked) flags.push('summitLink');
     if (chosen.kind !== 'trailhead' && chosen.kind !== 'transit' && chosen.kind !== 'fixed')
       flags.push('startNotTrailhead');
     if (lengthM > 25_000) flags.push('long');
@@ -385,13 +481,13 @@ export function findRoute(
     )
       flags.push('alpine');
     if (roadLen / lengthM > 0.3) flags.push('roadHeavy');
-    if (goalKind === 'summit' && goalD > 80) flags.push('summitFar');
+    if (kind === 'summit' && !linked && goalD > 80) flags.push('summitFar');
 
-    const goalNode = nodes.get(goalId)!;
+    const goalNode = linked ? summit : nodes.get(goalId)!;
     return {
       status: flags.some((f) => f !== 'alpine') ? 'review' : 'ok',
       summit,
-      goal: { ...goalNode, kind: goalKind, metersToSummit: Math.round(goalD) },
+      goal: { lat: goalNode.lat, lon: goalNode.lon, kind, metersToSummit: linked ? 0 : Math.round(goalD) },
       start: { ...line[0], kind: chosen.kind, name: chosen.name },
       line,
       wayIds,

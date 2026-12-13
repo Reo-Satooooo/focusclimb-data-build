@@ -81,12 +81,14 @@ export async function buildR2Mountain(m: CatalogMountain, catalogWalk: number | 
   const r = JSON.parse(readFileSync(rf, 'utf8')) as AutoRoute & { walkMinutes: number | null };
   if (r.status === 'failed' || !r.line || r.line.length < 2) return 'no-route';
   const line = r.line;
+  // 道の終わりで止まるルートは、地形の範囲に山頂も入れる（玲央の決定 b: 山頂が地形の外の 5 座）。細かい格子はルートのまわりだけ
+  const extent = r.goal?.kind === 'summit' ? line : [...line, { lat: r.summit.lat, lon: r.summit.lon }];
   const cfg = {
     id: m.q,
     source: (m.region === 'Japan' ? 'gsi' : 'copernicus') as 'gsi' | 'copernicus',
-    areaKm: areaKmOf(line, m.elevationM),
+    areaKm: areaKmOf(extent, m.elevationM),
   };
-  const plan = planGrid(cfg, areaOf(cfg, line), line);
+  const plan = planGrid(cfg, areaOf(cfg, extent), line);
   await fetchDem(cfg.id, cfg.source, plan);
   const src = cfg.source === 'gsi' ? readGsi(plan) : readCopernicus(cfg.id, plan);
   const { at, heights, detail, heightScale, minE, maxE } = sampleTerrain(plan, src, m.elevationM, m.q);
