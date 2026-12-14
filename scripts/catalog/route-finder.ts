@@ -63,20 +63,21 @@ export type AutoRoute = {
 
 /**
  * 道の無い山（review.json の wideRoute の direct、玲央の決定: ローガン山・ギュンビョルン山・ジュリアナトップ山）:
- * 決めたスタートから山頂まで、道を探さずにまっすぐの線を引く（山頂は Wikidata の座標。地形の高さは線を打ち直すときに読む）
+ * 決めたスタートから山頂まで、道を探さずに線を引く（通過点 via があればそれを順に通る。無ければまっすぐ。山頂は Wikidata の座標。地形の高さは線を打ち直すときに読む）
  */
-export function directRoute(wikidata: LatLon, start: FixedStart): AutoRoute {
+export function directRoute(wikidata: LatLon, start: FixedStart, via: LatLon[] = []): AutoRoute {
   const summit = { lat: wikidata.lat, lon: wikidata.lon, source: 'wikidata' as const };
-  const lengthM = Math.round(meters(start, summit));
+  // 通過点があれば順につなぐ（ローガン山: まっすぐでは尾根を越え、登りの合計が約 7,000m になった）
+  const line = [start, ...via, summit].map((p) => ({ lat: p.lat, lon: p.lon }));
+  let lengthM = 0;
+  for (let i = 1; i < line.length; i++) lengthM += meters(line[i - 1], line[i]);
+  lengthM = Math.round(lengthM);
   return {
     status: 'review',
     summit,
     goal: { lat: summit.lat, lon: summit.lon, kind: 'summit', metersToSummit: 0 },
     start: { lat: start.lat, lon: start.lon, kind: 'fixed', name: start.name },
-    line: [
-      { lat: start.lat, lon: start.lon },
-      { lat: summit.lat, lon: summit.lon },
-    ],
+    line,
     wayIds: [],
     lengthM,
     roadShare: 0,

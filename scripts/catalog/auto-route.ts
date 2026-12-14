@@ -38,7 +38,7 @@ export async function routeMountain(m: CatalogMountain, osmFile: string, wide: W
   const elevAt = await elevationSampler(pts).catch(() => undefined);
   const r =
     w?.direct && fixed
-      ? directRoute(m.coord, fixed)
+      ? directRoute(m.coord, fixed, m.start?.via)
       : findRoute(elements, m.coord, w?.maxGoalM, fixed, w?.noTrail, elevAt);
   let walkMinutes: number | null = null;
   if (r.line) {

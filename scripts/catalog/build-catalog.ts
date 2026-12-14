@@ -51,6 +51,8 @@ export type Start = {
   walkKm: number;
   walkMinutes: number;
   detail: string;
+  /** 道なしの線（review.json の direct）の通過点。出発点から順に（玲央の決定: ローガン山はキング・トレンチの通過点） */
+  via?: { lat: number; lon: number; name?: string; source: string }[];
 };
 export type Lists = {
   eightThousanders: string[];
