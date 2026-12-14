@@ -1,7 +1,10 @@
 {
- "note": "round15: 一覧（index.json）に山の名前・緯度経度・標高を足して送り直す（玲央の決定 2026-12-15）。山は作らない・作り直さない（mountains は空・redo なし）。同梱の 6 座はアプリのデータのまま写す",
- "mountains": [],
+ "note": "round16: ムトラ丘陵（Q4116111）をジャフラの町から歩くルートに作り直す（玲央の決定 a）。町の道を通過点でたどり、町の北の端から山頂まで道なしの線。同梱の 6 座はアプリのデータのまま写す",
+ "mountains": "all",
  "includeBundled": true,
  "upload": true,
- "maxMinutes": 60
+ "maxMinutes": 300,
+ "redo": [
+  "Q4116111"
+ ]
 }
