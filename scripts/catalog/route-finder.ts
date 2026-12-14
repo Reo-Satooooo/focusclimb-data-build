@@ -179,6 +179,18 @@ export function findRoute(
   // 標高（分からない点は NaN）
   const elev = (p: LatLon) => (elevAt ? elevAt(p) : NaN);
   const summitE = elev(summit);
+  // 山頂の点に線をのばせないときに代わりにのばす先: Wikidata の座標と 2km 以内の峰を、標高の高い順に（標高の分かる点だけ）。
+  // OSM の山の名前の点が火口の真ん中・山の別の所にあり、道の終わりより低い・遠いとのびなかった（羊蹄山・乗鞍岳・ネバド・デル・ルイス）
+  const linkAlternatives = [
+    { ...wikidata, source: 'wikidata' as const, name: undefined as string | undefined },
+    ...peaks
+      .filter((p) => meters(p, wikidata) < 2000)
+      .map((p) => ({ lat: p.lat, lon: p.lon, source: 'osm' as const, name: p.tags?.name })),
+  ]
+    .filter((p) => meters(p, summit) > 1)
+    .map((p) => ({ p, e: elev(p) }))
+    .filter((x) => Number.isFinite(x.e))
+    .sort((a, b) => b.e - a.e);
 
   // 道の網
   type Edge = { to: number; len: number; cost: number; way: number; road: boolean };
@@ -454,17 +466,30 @@ export function findRoute(
     // 道の終わりが山頂の近く（1km 以内・高さの差 150m 未満）なら、山頂まで線をのばす（道の無い山は道の終わりで止める。山頂の方が低ければのばさない）
     let kind: 'summit' | 'trailEnd' = goalKind;
     let linked = false;
+    let routeSummit: AutoRoute['summit'] = summit;
     const climbLeft = summitE - goalE;
+    const linkable = (climb: number) => climb < LINK_MAX_CLIMB_M && climb > -LINK_MAX_DROP_M;
     if (
       !noTrail &&
       goalD > 80 &&
       goalD <= LINK_MAX_M &&
-      (Number.isFinite(climbLeft) ? climbLeft < LINK_MAX_CLIMB_M && climbLeft > -LINK_MAX_DROP_M : goalD <= 150)
+      (Number.isFinite(climbLeft) ? linkable(climbLeft) : goalD <= 150)
     ) {
       line.push({ lat: summit.lat, lon: summit.lon });
       lengthM += goalD;
       kind = 'summit';
       linked = true;
+    } else if (!noTrail && goalKind === 'trailEnd' && Number.isFinite(goalE)) {
+      // 山頂の点にのばせないときは、ほかの山頂の候補で同じ条件に合う、いちばん高い点へ（標高の分かる点だけ）
+      const goalP = nodes.get(goalId)!;
+      const alt = linkAlternatives.find((x) => meters(goalP, x.p) <= LINK_MAX_M && linkable(x.e - goalE));
+      if (alt) {
+        line.push({ lat: alt.p.lat, lon: alt.p.lon });
+        lengthM += meters(goalP, alt.p);
+        routeSummit = alt.p;
+        kind = 'summit';
+        linked = true;
+      }
     }
 
     // 5. 確かめが要る印
@@ -483,10 +508,10 @@ export function findRoute(
     if (roadLen / lengthM > 0.3) flags.push('roadHeavy');
     if (kind === 'summit' && !linked && goalD > 80) flags.push('summitFar');
 
-    const goalNode = linked ? summit : nodes.get(goalId)!;
+    const goalNode = linked ? routeSummit : nodes.get(goalId)!;
     return {
       status: flags.some((f) => f !== 'alpine') ? 'review' : 'ok',
-      summit,
+      summit: routeSummit,
       goal: { lat: goalNode.lat, lon: goalNode.lon, kind, metersToSummit: linked ? 0 : Math.round(goalD) },
       start: { ...line[0], kind: chosen.kind, name: chosen.name },
       line,
