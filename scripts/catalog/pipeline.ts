@@ -286,13 +286,22 @@ async function main() {
       .filter((w) => w.noTrail)
       .map((w) => w.q),
   );
+  // 道なしの線の山（direct）は OSM を使わない。取らずに空にする（ローガン山の 50km の取得が失敗し、作り直せなかった）
+  const direct = new Set(
+    readWideRoutes()
+      .filter((w) => w.direct)
+      .map((w) => w.q),
+  );
   mkdirSync(OSM_GEOFABRIK, { recursive: true });
   for (const m of todo) {
     if (over()) break;
     const file = `${OSM_GEOFABRIK}/${m.q}.json`;
     let source = 'cache';
     const t = Date.now();
-    if (!existsSync(file)) {
+    if (direct.has(m.q)) {
+      writeFileSync(file, JSON.stringify({ elements: [] }));
+      source = 'none';
+    } else if (!existsSync(file)) {
       try {
         source = await fetchArea(m.coord.lat, m.coord.lon, radiusOf(m.q), file, noTrail.has(m.q));
       } catch (e) {
