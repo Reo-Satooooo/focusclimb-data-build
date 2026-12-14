@@ -151,6 +151,9 @@ async function processMountain(m: CatalogMountain, regions: string[], osmSeconds
     s.seconds.route = seconds(t);
     if (route.status === 'failed') return { ...s, status: 'failed', step: 'route', reason: route.reason };
     t = Date.now();
+    // 作る山の古い出力は消してから作る。R2 から受け取った古い route.json があると buildR2Mountain が作らずに済ませる
+    // （redo で消しても次の回が R2 から古いものを受け取り、round11 の 35 座が地形・ルートとも古いままだった）
+    rmSync(r2MountainDir(m.q), { recursive: true, force: true });
     const res = await buildR2Mountain(m, m.walkMinutesOverride ?? null);
     s.seconds.terrain = seconds(t);
     // ルートの線が作れていない（2 点より少ない）のはルートの段の失敗（ヴィリンギリ島が地形の段の失敗と記録されていた）
