@@ -11,13 +11,16 @@ import { CATALOG_JSON, RAW_CATALOG } from './catalog-files';
 import type { CatalogMountain } from './build-catalog';
 import { elevationProfile, elevationSampler } from './elevation';
 import { OSM_GEOFABRIK } from './fetch-osm-geofabrik';
-import { findRoute, type LatLon, type OsmElement } from './route-finder';
+import { directRoute, findRoute, type LatLon, type OsmElement } from './route-finder';
 import { walkMinutesDin } from './walk-time';
 
 const ROUTES_CSV = 'docs/design/scale-300/routes.csv';
 
-/** 道を遠くまで探す山。noTrail: 道の無い山（大きな車道も取り、道の終わりで止める。玲央の決定） */
-export type WideRoute = { q: string; maxGoalM: number; noTrail?: boolean };
+/**
+ * 道を遠くまで探す山。noTrail: 道の無い山（大きな車道も取り、道の終わりで止める。玲央の決定）。
+ * direct: 決めたスタート（m.start）から山頂まで、道を探さずに道なしの線を引く（玲央の決定。round13）
+ */
+export type WideRoute = { q: string; maxGoalM: number; noTrail?: boolean; direct?: boolean };
 export const readWideRoutes = () =>
   (JSON.parse(readFileSync('scripts/catalog/review.json', 'utf8')) as { wideRoute: WideRoute[] }).wideRoute;
 
@@ -33,7 +36,10 @@ export async function routeMountain(m: CatalogMountain, osmFile: string, wide: W
   const pts: LatLon[] = [m.coord];
   for (const e of elements as OsmElement[]) if (e.type === 'way') for (const g of e.geometry ?? []) if (g) pts.push(g);
   const elevAt = await elevationSampler(pts).catch(() => undefined);
-  const r = findRoute(elements, m.coord, w?.maxGoalM, fixed, w?.noTrail, elevAt);
+  const r =
+    w?.direct && fixed
+      ? directRoute(m.coord, fixed)
+      : findRoute(elements, m.coord, w?.maxGoalM, fixed, w?.noTrail, elevAt);
   let walkMinutes: number | null = null;
   if (r.line) {
     try {

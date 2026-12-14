@@ -44,7 +44,8 @@ export type RouteFlag =
   | 'alpine' // 難しい道（sac_scale が alpine_hiking 以上・via_ferrata）を通る
   | 'roadHeavy' // 車道が 3 割以上
   | 'summitFar' // ゴールが山頂から 80m 以上離れている
-  | 'summitLink'; // 道の終わりから山頂まで、道の無い所を線でつないだ
+  | 'summitLink' // 道の終わりから山頂まで、道の無い所を線でつないだ
+  | 'offTrail'; // 道の無い山: 決めたスタート（ベースキャンプなど）から山頂まで、道を探さずに道なしの線を引いた
 
 export type AutoRoute = {
   status: 'ok' | 'review' | 'failed';
@@ -59,6 +60,30 @@ export type AutoRoute = {
   relationIds?: number[];
   flags: RouteFlag[];
 };
+
+/**
+ * 道の無い山（review.json の wideRoute の direct、玲央の決定: ローガン山・ギュンビョルン山・ジュリアナトップ山）:
+ * 決めたスタートから山頂まで、道を探さずにまっすぐの線を引く（山頂は Wikidata の座標。地形の高さは線を打ち直すときに読む）
+ */
+export function directRoute(wikidata: LatLon, start: FixedStart): AutoRoute {
+  const summit = { lat: wikidata.lat, lon: wikidata.lon, source: 'wikidata' as const };
+  const lengthM = Math.round(meters(start, summit));
+  return {
+    status: 'review',
+    summit,
+    goal: { lat: summit.lat, lon: summit.lon, kind: 'summit', metersToSummit: 0 },
+    start: { lat: start.lat, lon: start.lon, kind: 'fixed', name: start.name },
+    line: [
+      { lat: start.lat, lon: start.lon },
+      { lat: summit.lat, lon: summit.lon },
+    ],
+    wayIds: [],
+    lengthM,
+    roadShare: 0,
+    relationIds: [],
+    flags: ['offTrail', ...(lengthM > 25_000 ? (['long'] as const) : [])],
+  };
+}
 
 const R = 6371008.8;
 export function meters(a: LatLon, b: LatLon): number {
@@ -480,9 +505,13 @@ export function findRoute(
       kind = 'summit';
       linked = true;
     } else if (!noTrail && goalKind === 'trailEnd' && Number.isFinite(goalE)) {
-      // 山頂の点にのばせないときは、ほかの山頂の候補で同じ条件に合う、いちばん高い点へ（標高の分かる点だけ）
+      // 山頂の点にのばせないときは、ほかの山頂の候補で同じ条件に合う、いちばん高い点へ（標高の分かる点だけ）。
+      // 山頂の点より低い点にはのばさない（フィッツ・ロイで隣の低い岩峰 Aguja Mermoz を山頂にしかけた）
       const goalP = nodes.get(goalId)!;
-      const alt = linkAlternatives.find((x) => meters(goalP, x.p) <= LINK_MAX_M && linkable(x.e - goalE));
+      const alt = linkAlternatives.find(
+        (x) =>
+          meters(goalP, x.p) <= LINK_MAX_M && linkable(x.e - goalE) && (!Number.isFinite(summitE) || x.e >= summitE),
+      );
       if (alt) {
         line.push({ lat: alt.p.lat, lon: alt.p.lon });
         lengthM += meters(goalP, alt.p);

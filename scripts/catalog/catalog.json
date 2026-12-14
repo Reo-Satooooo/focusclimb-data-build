@@ -8782,7 +8782,18 @@
   ],
   "highpointOf": [
    "Canada"
-  ]
+  ],
+  "start": {
+   "rule": 1,
+   "name": "King Trench base camp (Quintino Sella Glacier)",
+   "nameJa": "キング・トレンチのベースキャンプ（クインティーノ・セッラ氷河）",
+   "lat": 60.61,
+   "lon": -141.005,
+   "elevationM": 2559,
+   "walkKm": 33.1,
+   "walkMinutes": 2589,
+   "detail": "ふつうの登り方（キング・トレンチ）。クルアニ湖からスキー付きの飛行機で氷河に降りる（約 2,560〜2,750m、カナダとアメリカの国境のすぐ西）。座標は文献に無く、Copernicus の地形で国境のそばの平らな氷河の点を選んだ。山頂までは道なしのまっすぐの線（道のり・時間は線の長さと DIN の式）"
+  }
  },
  {
   "q": "Q238147",
@@ -9300,7 +9311,18 @@
   ],
   "highpointOf": [
    "Kingdom of Denmark"
-  ]
+  ],
+  "start": {
+   "rule": 1,
+   "name": "Watkins Mountains glacier base camp",
+   "nameJa": "ワトキンス山脈の氷河のベースキャンプ",
+   "lat": 68.9,
+   "lon": -30.08,
+   "elevationM": 2042,
+   "walkKm": 7.6,
+   "walkMinutes": 450,
+   "detail": "ふつうの登り方（南西の尾根）。アイスランドかコンステイブル・ピュントからスキー付きの飛行機（ツイン・オッター）で氷河に降りる。座標は文献に無く、AAC の報告の「南西の斜面の下、約 1,980m」に合う平らな氷河の点を Copernicus の地形で選んだ。山頂までは道なしのまっすぐの線"
+  }
  },
  {
   "q": "Q594726",
@@ -12564,7 +12586,18 @@
   ],
   "highpointOf": [
    "Suriname"
-  ]
+  ],
+  "start": {
+   "rule": 1,
+   "name": "Upper Coppename helicopter landing",
+   "nameJa": "コッペナーメ川上流のヘリコプターの着陸地",
+   "lat": 3.68475,
+   "lon": -56.48764,
+   "elevationM": 390,
+   "walkKm": 5.3,
+   "walkMinutes": 276,
+   "detail": "2024 年 9 月の登山隊がヘリコプターで降りた開けた所（countryhighpoints の報告の座標、山頂から約 5.5km）。ふつうはカイザー滑走路から舟でルシー川へ行き、森を数日歩く（65km 先で地形の範囲に入らない）。山頂までは道なしのまっすぐの線"
+  }
  },
  {
   "q": "Q1055965",
