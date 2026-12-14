@@ -1,10 +1,7 @@
 {
- "note": "round14: ローガン山の道なしの線に、キング・トレンチの通過点（King Col・Prospector Col と氷河の谷の点）を足して作り直す（玲央の決定）。同梱の 6 座はアプリのデータのまま写す",
- "mountains": "all",
+ "note": "round15: 一覧（index.json）に山の名前・緯度経度・標高を足して送り直す（玲央の決定 2026-12-15）。山は作らない・作り直さない（mountains は空・redo なし）。同梱の 6 座はアプリのデータのまま写す",
+ "mountains": [],
  "includeBundled": true,
  "upload": true,
- "maxMinutes": 300,
- "redo": [
-  "Q120306"
- ]
+ "maxMinutes": 60
 }
