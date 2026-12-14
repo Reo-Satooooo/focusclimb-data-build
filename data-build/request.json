@@ -1,10 +1,7 @@
 {
- "note": "round16: ムトラ丘陵（Q4116111）をジャフラの町から歩くルートに作り直す（玲央の決定 a）。町の道を通過点でたどり、町の北の端から山頂まで道なしの線。同梱の 6 座はアプリのデータのまま写す",
+ "note": "round16 のムトラ丘陵（ジャフラから歩くルート）は作り終えた。同梱の 6 座はアプリのデータのまま写す（includeBundled を false にすると R2 の一覧から落ちる）",
  "mountains": "all",
  "includeBundled": true,
  "upload": true,
- "maxMinutes": 300,
- "redo": [
-  "Q4116111"
- ]
+ "maxMinutes": 300
 }
