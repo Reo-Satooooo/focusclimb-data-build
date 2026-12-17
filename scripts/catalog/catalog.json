@@ -47,10 +47,14 @@
    "it": "Monte Kenya"
   },
   "elevationM": 5199,
-  "elevationSource": "single",
+  "elevationSource": "fixed",
   "coord": {
-   "lon": 37.2,
-   "lat": -0.1
+   "lat": -0.15166667,
+   "lon": 37.305
+  },
+  "peak": {
+   "q": "Q810817",
+   "name": "バティアン"
   },
   "region": "Africa",
   "countries": [

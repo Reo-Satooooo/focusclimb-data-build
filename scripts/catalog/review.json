@@ -859,6 +859,16 @@
    "lat": -15.4069,
    "lon": 167.8461,
    "detail": "島の項目。最高峰の火山。"
+  },
+  {
+   "q": "Q172070",
+   "name": "ケニア山",
+   "peakQ": "Q810817",
+   "peakName": "バティアン",
+   "elevationM": 5199,
+   "lat": -0.15166667,
+   "lon": 37.305,
+   "detail": "ケニア山の最高峰。山の項目の座標（-0.1, 37.2）は粗く、本当の山頂から西へ約 12km ずれていた（2026-12-17）。"
   }
  ],
  "notes": [
@@ -1293,7 +1303,15 @@
    "name": "ニンバ山",
    "maxGoalM": 30000,
    "noTrail": true,
-   "detail": "道が無くて作れなかった（近くの道の網が短い）。玲央の決定（2026-12-13）: 国の最高地点なので外さず、道の終わりで止める。大きな車道も取る"
+   "detail": "道が無くて作れなかった（近くの道の網が短い）。玲央の決定（2026-12-13）: 国の最高地点なので外さず、道の終わりで止める。大きな車道も取る 道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: From Séringbara (Guinea) through the forest to the border ridge, then north along the crest。countryhighpoints.com (Mt Richard-Molard report, Dec 2021) starts in Séringbara village with a guide; ~9 h round trip. Strict nature reserve: permission and guide required. No camp/via coordinates documented.",
+   "direct": true,
+   "start": {
+    "name": "Séringbara",
+    "lat": 7.6311076,
+    "lon": -8.4629177,
+    "elevationM": 568,
+    "source": "https://www.openstreetmap.org/node/321543781"
+   }
   },
   {
    "q": "Q1261892",
@@ -1314,14 +1332,30 @@
    "name": "マロモコトロ山",
    "maxGoalM": 50000,
    "noTrail": true,
-   "detail": "道が無くて作れなかった（10km の中に道が無い）。玲央の決定（2026-12-13）: 国の最高地点なので外さず、いちばん近い道の終わりで止める。50km まで探し、大きな車道も取る"
+   "detail": "道が無くて作れなかった（10km の中に道が無い）。玲央の決定（2026-12-13）: 国の最高地点なので外さず、いちばん近い道の終わりで止める。50km まで探し、大きな車道も取る 道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: Southern approach from Mangindrano (via Bealanana)。Mangindrano is named as the usual trailhead village (madacamp / guides); ~27.4 km from the summit, slightly beyond 25 km, multi-day trek. No camp coordinates documented. Alternative northern approach from Marovato/Marotolana (Sambirano valley) also exists.",
+   "direct": true,
+   "start": {
+    "name": "Mangindrano",
+    "lat": -14.2686541,
+    "lon": 48.9578193,
+    "elevationM": 1127,
+    "source": "https://www.openstreetmap.org/node/7402543170"
+   }
   },
   {
    "q": "Q870063",
    "name": "カカボラジ山",
    "maxGoalM": 50000,
    "noTrail": true,
-   "detail": "道が無くて作れなかった（10km の中に道が無い）。玲央の決定（2026-12-13）: 国の最高地点なので外さず、いちばん近い道の終わりで止める。50km まで探し、大きな車道も取る"
+   "detail": "道が無くて作れなかった（10km の中に道が無い）。玲央の決定（2026-12-13）: 国の最高地点なので外さず、いちばん近い道の終わりで止める。50km まで探し、大きな車道も取る 道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: Approach from Tahaundam (Putao) north to the peak (1996 Ozaki route: north face / east ridge)。Base camp (~4,000 m per National Geographic 2014 / Japanese 1996) has no documented coordinates. Tahaundam is the documented last village (Sierra Club: 'Ta Haung Dam, the last village'), 27.8 km away, slightly beyond the 25 km guideline. The approach is a multi-week jungle trek, so a straight line is a rough simplification.",
+   "direct": true,
+   "start": {
+    "name": "Tahaundam (last village)",
+    "lat": 28.168008,
+    "lon": 97.6801925,
+    "elevationM": 1819,
+    "source": "https://www.openstreetmap.org/way/315374442"
+   }
   },
   {
    "q": "Q120306",
@@ -1351,7 +1385,15 @@
    "name": "カオ島",
    "maxGoalM": 50000,
    "noTrail": true,
-   "detail": "道が無くて作れなかった（10km の中に道が無い）。玲央の決定（2026-12-13）: 国の最高地点なので外さず、いちばん近い道の終わりで止める。50km まで探し、大きな車道も取る"
+   "detail": "道が無くて作れなかった（10km の中に道が無い）。玲央の決定（2026-12-13）: 国の最高地点なので外さず、いちばん近い道の終わりで止める。50km まで探し、大きな車道も取る 道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。出発点はふつうのルートの記録が無いため、近くの名前のある場所。ルート: No trail; boat landing on the south coast then off-trail climb。No permanent paths and no documented landing point; sources say the best access is by small boat on the south coast. Topuefio is the only named place on the island in OSM and is used as the best documented nearby point.",
+   "direct": true,
+   "start": {
+    "name": "Topuefio (locality on SW side of Kao)",
+    "lat": -19.68664,
+    "lon": -175.02423,
+    "elevationM": 90,
+    "source": "https://www.openstreetmap.org/node/3949451841"
+   }
   },
   {
    "q": "Q1549215",
@@ -1374,6 +1416,2314 @@
    "maxGoalM": 10000,
    "detail": "決めたスタート（ジャフラ）の近くの道の網が山頂の側とつながらず、ルートが 11.6m になった（round11）。玲央の決定（2026-12-15、a）: 町から歩く短いルート。町の道を通過点でたどり、町の北の端から山頂までは道なしの線（direct。出発点と通過点は lists.json の start）",
    "direct": true
+  },
+  {
+   "q": "Q130736",
+   "name": "ナンガ・パルバット",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: Kinshofer route (Diamir Face)。Start is the OSM-tagged Diamir base camp (elevation from SRTM; sources cite ~4,200 m). Kinshofer route camps (C1-C4) are not documented with coordinates, so no via points.",
+   "direct": true,
+   "start": {
+    "name": "Nanga Parbat Diamir Base Camp",
+    "lat": 35.2588751,
+    "lon": 74.5169806,
+    "elevationM": 4212,
+    "source": "https://www.openstreetmap.org/node/6332718653"
+   }
+  },
+  {
+   "q": "Q582128",
+   "name": "ギャチュンカン",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: Nepal side via Ngozumpa Glacier (1964 W Face-NW Ridge; later expeditions from moraine base camp beside Cho Oyu BC)。Exact Gyachung Kang BC coordinates not documented; Himalayan Club (https://www.himalayanclub.org/hj/43/4/gyachungkang-1986/) puts it half a km from the Cho Oyu base camp, so the OSM Cho Oyu BC node is used. Gokyo (OSM node/419103128, 27.95409,86.69459) is the last village below.",
+   "direct": true,
+   "start": {
+    "name": "Cho Oyu Base Camp (Ngozumpa moraine; Gyachung Kang BC is ~0.5 km from it per 1986 Himalayan Club report)",
+    "lat": 28.0304646,
+    "lon": 86.6829689,
+    "elevationM": 5162,
+    "source": "https://www.openstreetmap.org/node/4757530330"
+   }
+  },
+  {
+   "q": "Q332762",
+   "name": "ポベーダ山",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: Classic route via Dikiy Pass and West Ridge from South Inylchek。South Inylchek BC is shared with Khan Tengri. Camp nodes are mapped in OSM with names/elevations. Note the straight line BC->summit crosses the glacier; the vias bend it to the west ridge as climbed.",
+   "direct": true,
+   "start": {
+    "name": "Ak-Sai South Inylchek Base Camp",
+    "lat": 42.14259,
+    "lon": 80.09632,
+    "elevationM": 4066,
+    "source": "https://www.openstreetmap.org/way/1483944116",
+    "via": [
+     {
+      "lat": 42.07543,
+      "lon": 80.09624,
+      "name": "Camp 1 (4,600 m)",
+      "source": "https://www.openstreetmap.org/node/3541171243"
+     },
+     {
+      "lat": 42.05702,
+      "lon": 80.0767,
+      "name": "Camp 3 (5,700 m, snow cave near Dikiy Pass)",
+      "source": "https://www.openstreetmap.org/node/3541171245"
+     },
+     {
+      "lat": 42.04383,
+      "lon": 80.08195,
+      "name": "Camp 5 (6,900 m, snow cave)",
+      "source": "https://www.openstreetmap.org/node/3541171248"
+     },
+     {
+      "lat": 42.03826,
+      "lon": 80.10676,
+      "name": "Camp 6 (7,100 m)",
+      "source": "https://www.openstreetmap.org/node/3541171250"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Q211529",
+   "name": "ハン・テングリ",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: Classic route via West Saddle from South Inylchek (Pogrebetsky route)。Commercial base camps at the Zvezdochka/South Inylchek confluence (ak-sai.com). OSM also has a 'Khan-Tengri base camp' on the North Inylchek side (node/8989476318) which is the alternative northern route; not used.",
+   "direct": true,
+   "start": {
+    "name": "Ak-Sai South Inylchek Base Camp",
+    "lat": 42.14259,
+    "lon": 80.09632,
+    "elevationM": 4066,
+    "source": "https://www.openstreetmap.org/way/1483944116",
+    "via": [
+     {
+      "lat": 42.17644,
+      "lon": 80.15597,
+      "name": "Camp 1 'Shubin bivouac' (4,200 m)",
+      "source": "https://www.openstreetmap.org/node/3541814824"
+     },
+     {
+      "lat": 42.20436,
+      "lon": 80.15222,
+      "name": "Camp 2 (5,200 m)",
+      "source": "https://www.openstreetmap.org/node/3541814826"
+     },
+     {
+      "lat": 42.21648,
+      "lon": 80.15295,
+      "name": "Camp 3 (5,700 m, below West Saddle)",
+      "source": "https://www.openstreetmap.org/node/3541814827"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Q476313",
+   "name": "ディフタウ",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: North Ridge (Russian 4B) from Bezengi。Normal route is the North Ridge from the Bezengi glacier (Wikipedia/SummitPost). Misses-kosh bivouac has no documented coordinates in OSM, so no vias. The 1888 SW ridge route is no longer the normal route.",
+   "direct": true,
+   "start": {
+    "name": "Bezengi alpine camp (alplager)",
+    "lat": 43.11161,
+    "lon": 43.14743,
+    "elevationM": 2143,
+    "source": "https://www.openstreetmap.org/relation/17921265"
+   }
+  },
+  {
+   "q": "Q172070",
+   "name": "ケニア山",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: Sirimon Route (to Shipton's Camp; Batian Normal Route on the north face)。WARNING: the summit coordinate in routes.json (-0.1, 37.2) is a coarse Wikidata value about 12 km west of the real summit. Batian is at about -0.1505, 37.3085 (Wikipedia Mount Kenya: 0°09'03\"S 37°18'31\"E). The vias (and the straight-line distance, which is to the given coordinate) only make sense if the summit coordinate is corrected.",
+   "direct": true,
+   "start": {
+    "name": "Sirimon Gate",
+    "lat": 0.00543,
+    "lon": 37.24662,
+    "elevationM": 2644,
+    "source": "https://www.openstreetmap.org/node/506910075",
+    "via": [
+     {
+      "lat": -0.04886,
+      "lon": 37.2873,
+      "name": "Old Moses Camp (~3,300 m)",
+      "source": "https://www.openstreetmap.org/node/5182191969"
+     },
+     {
+      "lat": -0.13919,
+      "lon": 37.31465,
+      "name": "Shipton's Camp (KWS campsite, ~4,200 m)",
+      "source": "https://www.openstreetmap.org/node/4727798889"
+     }
+    ]
+   }
+  },
+  {
+   "q": "Q1261935",
+   "name": "ナビー・シュアイブ山",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: Paved military road from the Bani Matar side (Suq Bu'an) to the summit。No documented trailhead or trail. OSM shows an asphalt road (way/107248950) running ~9.9 km from near Suq Bu'an (lower end 15.23363,44.00855) to 0.25 km from the summit, where a military post stands. Summit access is restricted; travel to Yemen is high-risk. Start chosen as the nearest named place at the road's lower end.",
+   "direct": true,
+   "start": {
+    "name": "Suq Bu'an (start of the summit road)",
+    "lat": 15.23333,
+    "lon": 44.0,
+    "elevationM": 2752,
+    "source": "https://www.openstreetmap.org/node/1222544764"
+   }
+  },
+  {
+   "q": "Q822326",
+   "name": "タハト山",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: South rib from the road end at the base of Tahat。countryhighpoints.com/tahat-algeria-highpoint describes starting at 'the end of the road at the base of Tahat', ~2 h to the summit via the south rib. The coordinate is the end of OSM way 1564422602 (2.35 km SE of summit), which branches from the Assekrem road at the 'Junction to Mount Tahat' (node/5190869721). Assekrem (node/2957110360, 23.25807,5.63658) is the usual overnight base.",
+   "direct": true,
+   "start": {
+    "name": "Road end at the base of Tahat (end of OSM unclassified road from 'Junction to Mount Tahat')",
+    "lat": 23.27498,
+    "lon": 5.55089,
+    "elevationM": 2254,
+    "source": "https://www.openstreetmap.org/way/1564422602"
+   }
+  },
+  {
+   "q": "Q239485",
+   "name": "ビア山",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。出発点はふつうのルートの記録が無いため、近くの名前のある場所。ルート: No established normal route (restricted area; guide and provincial permission required)。No documented trailhead. Vientiane Times places Phou Bia ~30 km north of the provincial capital; Tourism Laos names Phou Houa Xang village (not found in OSM) for planned tourism development. Anouvong is used as the best documented nearby named place (10.4 km).",
+   "direct": true,
+   "start": {
+    "name": "Anouvong (Xaysomboun provincial capital)",
+    "lat": 18.89769,
+    "lon": 103.09248,
+    "elevationM": 1148,
+    "source": "https://www.openstreetmap.org/node/2371160930"
+   }
+  },
+  {
+   "q": "Q1348116",
+   "name": "モコ山",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: Eastern trail from Kanjonde village。Blog/trail accounts say the main trail leaves Kanjonde on the eastern side and climbs switchbacks to the ridge (Wikiloc track ~7.5 km, ~890 m gain). Ask the soba for permission in the village.",
+   "direct": true,
+   "start": {
+    "name": "Kanjonde",
+    "lat": -12.4282603,
+    "lon": 15.1533569,
+    "elevationM": 1939,
+    "source": "https://www.openstreetmap.org/way/1107111589"
+   }
+  },
+  {
+   "q": "Q1950836",
+   "name": "Mount Wuteve",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: From Alabama Camp (LISCO Camp) up the west side。countryhighpoints.com (Mt Wuteve report) starts at Alabama Camp, walks ~1 mile up the road, then bushwhacks the ridge to the summit. No via coordinates documented.",
+   "direct": true,
+   "start": {
+    "name": "Alabama Camp",
+    "lat": 8.16756,
+    "lon": -9.95139,
+    "elevationM": 575,
+    "source": "https://www.openstreetmap.org/node/3018623074"
+   }
+  },
+  {
+   "q": "Q1513944",
+   "name": "トマニビ山",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: From Navai village (Nadarivatu side)。Hike starts in Navai village (Wikipedia/Suncoast Fiji); a guide is needed. The OSM point is the Navai community hall; no separate trailhead point is documented.",
+   "direct": true,
+   "start": {
+    "name": "Navai village (Navai Community Hall)",
+    "lat": -17.619432,
+    "lon": 177.98698,
+    "elevationM": 713,
+    "source": "https://www.openstreetmap.org/node/4913606521"
+   }
+  },
+  {
+   "q": "Q1236265",
+   "name": "Dolohmwar",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: Salapwuk trail to the central ridge (Nahnalaud trails)。Coordinate from the Pohnpei Adventure page's Google Maps trailhead link (matches OSM node/5247813447). The trails lead to Nahnalaud/Nanlaud on the central ridge; Dolohmwar is ~2 km SE along the ridge (Wikipedia). No dedicated Dolohmwar trail is documented. An Enipein Powe trailhead (6.8330906,158.214837, same source) on the south side is closer.",
+   "direct": true,
+   "start": {
+    "name": "Nahnalaud & Six Waterfalls Trailhead (Salapwuk)",
+    "lat": 6.8531334,
+    "lon": 158.1837343,
+    "elevationM": 229,
+    "source": "https://pohnpei-adventure.com/?p=678"
+   }
+  },
+  {
+   "q": "Q98596662",
+   "name": "Népin Cliff",
+   "maxGoalM": 10000,
+   "detail": "道が山に届いていなかった（近くのほぼ平らな道を拾っていた。docs/design/walk-time-review）。玲央の決定（2026-12-17）: ふつうのルートの出発点から山頂まで道なしの線（direct）で引き直す。ルート: Short walk from Népen Diakha village。Wikipedia/CIA Factbook place the highpoint ~2.7-2.8 km SE of Nepen Diakha on the Bauñez ridge. No trail description found.",
+   "direct": true,
+   "start": {
+    "name": "Népen Diakha (Népène Diakha village)",
+    "lat": 12.39324,
+    "lon": -12.55807,
+    "elevationM": 132,
+    "source": "https://www.openstreetmap.org/node/3074575753"
+   }
+  }
+ ],
+ "walkSections": [
+  {
+   "q": "Q39739",
+   "name": "Aconcagua",
+   "route": "Normal Route (Horcones / northwest)",
+   "start": {
+    "name": "Plaza de Mulas",
+    "elevationM": 4300
+   },
+   "sections": [
+    {
+     "from": "Plaza de Mulas",
+     "to": "Plaza Canadá",
+     "minHours": 4,
+     "maxHours": 4.5
+    },
+    {
+     "from": "Plaza Canadá",
+     "to": "Nido de Cóndores",
+     "minHours": 4,
+     "maxHours": 4
+    },
+    {
+     "from": "Nido de Cóndores",
+     "to": "Colera (Camp 3)",
+     "minHours": 4,
+     "maxHours": 4
+    },
+    {
+     "from": "Colera",
+     "to": "Summit",
+     "minHours": 8,
+     "maxHours": 10
+    }
+   ],
+   "sources": [
+    "https://www.alpineascents.com/climbs/aconcagua/itinerary/",
+    "https://adventurealternative.com/argentina/climb-mount-aconcagua/route-descriptions"
+   ],
+   "detail": "Camp legs agree across both guides (~4 h each). Summit leg ascent-only 8-10 h from Adventure Alternative (Alpine Ascents gives 10-13 h round trip)."
+  },
+  {
+   "q": "Q117822",
+   "name": "Acotango",
+   "route": "Normal route (Bolivian side, from mining road)",
+   "start": {
+    "name": "Road end on mining road",
+    "elevationM": 5370
+   },
+   "sections": [
+    {
+     "from": "Road end",
+     "to": "Summit",
+     "minHours": 4,
+     "maxHours": 6
+    }
+   ],
+   "sources": [
+    "https://globalsummitguide.com/mountains-acotango-bolivia-chile/",
+    "https://www.bolivianmountainguides.com/?p=10405"
+   ],
+   "detail": "Vehicle reaches ~5370-5400 m; 4-5 h (Bolivian Mountain Guides) to 4.5-6 h (Global Summit Guide). Our route start (4362 m) is far lower than the usual drive-up start."
+  },
+  {
+   "q": "Q159621",
+   "name": "Annapurna",
+   "route": "North Face (Dutch rib / normal route from north base camp)",
+   "start": {
+    "name": "Annapurna North Base Camp",
+    "elevationM": 4200
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1",
+     "minHours": 5,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3",
+     "minHours": 5,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 3",
+     "to": "Camp 4",
+     "minHours": 6,
+     "maxHours": 7
+    },
+    {
+     "from": "Camp 4",
+     "to": "Summit",
+     "minHours": 10,
+     "maxHours": 14
+    }
+   ],
+   "sources": [
+    "https://marveltreks.com/trip/mount-annapurna-i/"
+   ],
+   "detail": "Single operator itinerary (Marvel Treks). Its C1->C2 and C3->C4 figures are listed on rotation days (go and return) and C4->summit 10-14 h includes descent to C3, so the sum likely overstates ascent-only time. Camp altitudes inconsistent on the page."
+  },
+  {
+   "q": "Q5059",
+   "name": "Aoraki / Mount Cook",
+   "route": "Linda Glacier route",
+   "start": {
+    "name": "Plateau Hut (flown in)",
+    "elevationM": 2200
+   },
+   "sections": [
+    {
+     "from": "Plateau Hut",
+     "to": "Summit",
+     "minHours": 8,
+     "maxHours": 10
+    }
+   ],
+   "sources": [
+    "https://alpineguides.co.nz/trips/aoraki-mount-cook"
+   ],
+   "detail": "Guides fly to Plateau Hut (walking in takes ~1.5 days); Alpine Guides: 8-10 h up, 15-18 h return. Our data start (1040 m) is the valley, not Plateau Hut."
+  },
+  {
+   "q": "Q180996",
+   "name": "Broad Peak",
+   "route": "West Spur / normal route",
+   "start": {
+    "name": "Broad Peak Base Camp",
+    "elevationM": 4850
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1 (5500-6000 m)",
+     "minHours": 6,
+     "maxHours": 8
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2 (6100-6400 m)",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3 (6900-7100 m)",
+     "minHours": 5.5,
+     "maxHours": 8
+    },
+    {
+     "from": "Camp 3",
+     "to": "Main summit (via col and foresummit)",
+     "minHours": 9,
+     "maxHours": 14
+    }
+   ],
+   "sources": [
+    "https://www.idntimes.com/travel/destination/alur-mendaki-broad-peak-dari-base-camp-hingga-summit-c1c2-01-vthpp-dk4ty7",
+    "https://www.alanarnette.com/?p=43883",
+    "https://explorersweb.com/broad-peak-a-climbers-guide/"
+   ],
+   "detail": "Guide ranges from IDN Times (6-8, 4-6, 6-8, 10-14 h). Mins lowered with Kristin Harila's timestamps (C2-C3 5.5 h, C3-summit ~9 h) and ExplorersWeb guide (C3-summit ~10 h). Harila's BC-C1 was 8.8 h, within range."
+  },
+  {
+   "q": "Q754734",
+   "name": "Cayambe",
+   "route": "Standard route from Ruales-Oleas-Berge refuge",
+   "start": {
+    "name": "Ruales-Oleas-Berge refuge",
+    "elevationM": 4600
+   },
+   "sections": [
+    {
+     "from": "Refuge",
+     "to": "Summit",
+     "minHours": 5,
+     "maxHours": 8
+    }
+   ],
+   "sources": [
+    "https://www.mountainproject.com/route/108850979/standard-route",
+    "https://www.turismo.gob.ec/wp-content/uploads/downloads/2019/04/infografia_cayambe.pdf"
+   ],
+   "detail": "Mountain Project: most parties 5-8 h; Ecuador tourism ministry: refuge-summit 6-7 h (seen via search). Refuge reached by 4WD; our data start (4392 m) is lower than the refuge."
+  },
+  {
+   "q": "Q14081",
+   "name": "Chimborazo",
+   "route": "Normal route (El Castillo / ridge route from the refuges)",
+   "start": {
+    "name": "Carrel Refuge",
+    "elevationM": 4850
+   },
+   "sections": [
+    {
+     "from": "Carrel Refuge",
+     "to": "Whymper Refuge (5000 m)",
+     "minHours": 0.5,
+     "maxHours": 0.75
+    },
+    {
+     "from": "Whymper Refuge",
+     "to": "Whymper summit",
+     "minHours": 6,
+     "maxHours": 9
+    }
+   ],
+   "sources": [
+    "https://www.summitpost.org/chimborazo/150349"
+   ],
+   "detail": "SummitPost: normal-route climb 6-9 h; Carrel-Whymper ~30 min (comment), Ecuador tourism infographic ~45 min. Many parties now start directly from Carrel (Whymper hut out of service per 2023 comment)."
+  },
+  {
+   "q": "Q170089",
+   "name": "Cho Oyu",
+   "route": "Northwest Ridge (Tibet normal route)",
+   "start": {
+    "name": "Advanced Base Camp",
+    "elevationM": 5700
+   },
+   "sections": [
+    {
+     "from": "ABC",
+     "to": "Camp 1 (6400 m)",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2 (7100 m)",
+     "minHours": 5,
+     "maxHours": 7
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3 (7450-7500 m)",
+     "minHours": 3,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 3",
+     "to": "Summit",
+     "minHours": 7,
+     "maxHours": 9
+    }
+   ],
+   "sources": [
+    "https://himalayaking.com/blogs/cho-oyu-expedition-route-explained-base-camp-to-summit",
+    "https://www.naturetrail.com/trips/cho-oyu-expedition-from-tibet"
+   ],
+   "detail": "Leg times from commercial operator pages (C3-summit 7-9 h from Nature Trail; Himalaya King gives first three legs). Base camp of the climb taken as ABC (~5700 m); our route start elevation (4597 m) is much lower, likely the Chinese BC/approach."
+  },
+  {
+   "q": "Q238147",
+   "name": "Citlaltepetl",
+   "route": "Jamapa Glacier (Ruta Normal, north side)",
+   "start": {
+    "name": "Piedra Grande hut",
+    "elevationM": 4260
+   },
+   "sections": [
+    {
+     "from": "Piedra Grande hut",
+     "to": "Summit",
+     "minHours": 6,
+     "maxHours": 10
+    }
+   ],
+   "sources": [
+    "https://www.summitpost.org/pico-de-orizaba/150192"
+   ],
+   "detail": "SummitPost: fit team 6-10 h to summit from hut; trip reports often ~6 h. Our route start (4575 m) is higher than the hut."
+  },
+  {
+   "q": "Q181476",
+   "name": "Cotopaxi volcano",
+   "route": "Normal route (north side via Jose Rivas refuge)",
+   "start": {
+    "name": "Parking lot",
+    "elevationM": 4500
+   },
+   "sections": [
+    {
+     "from": "Parking lot",
+     "to": "Jose Rivas Refuge (4864 m)",
+     "minHours": 0.75,
+     "maxHours": 1
+    },
+    {
+     "from": "Refuge",
+     "to": "Summit",
+     "minHours": 5,
+     "maxHours": 8
+    }
+   ],
+   "sources": [
+    "https://www.mountainiq.com/climbing-cotopaxi/"
+   ],
+   "detail": "Mountain IQ: parking-refuge ~1 h, refuge-summit 5-8 h; other itineraries give 45 min and 6-8 h. Access is sometimes closed due to volcanic activity."
+  },
+  {
+   "q": "Q40758",
+   "name": "Damavand",
+   "route": "South route (Polour / Goosfand Sara)",
+   "start": {
+    "name": "Goosfand Sara (Camp 2, road end)",
+    "elevationM": 3040
+   },
+   "sections": [
+    {
+     "from": "Goosfand Sara",
+     "to": "Bargah Sevom hut (4200 m)",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Bargah Sevom",
+     "to": "Summit",
+     "minHours": 5,
+     "maxHours": 7
+    }
+   ],
+   "sources": [
+    "https://www.damawand.de/how/How.html"
+   ],
+   "detail": "Official guide site: 4-5 h (itinerary 4-6 h) to Camp 3 and 5-7 h to summit. Polour to Goosfand Sara is by car."
+  },
+  {
+   "q": "Q130018",
+   "name": "Denali",
+   "route": "West Buttress",
+   "start": {
+    "name": "Kahiltna Base Camp (airstrip)",
+    "elevationM": 2200
+   },
+   "sections": [
+    {
+     "from": "Kahiltna Base Camp",
+     "to": "Camp 1 (7,800 ft)",
+     "minHours": 3,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 1",
+     "to": "Kahiltna Pass",
+     "minHours": 2,
+     "maxHours": 5
+    },
+    {
+     "from": "Kahiltna Pass",
+     "to": "Motorcycle Hill Camp (11,000 ft)",
+     "minHours": 2,
+     "maxHours": 4
+    },
+    {
+     "from": "Motorcycle Hill Camp",
+     "to": "Basin Camp (14,200 ft)",
+     "minHours": 4,
+     "maxHours": 8
+    },
+    {
+     "from": "Basin Camp",
+     "to": "Ridge Camp",
+     "minHours": 2,
+     "maxHours": 3
+    },
+    {
+     "from": "Ridge Camp",
+     "to": "High Camp (17,200 ft)",
+     "minHours": 2,
+     "maxHours": 5
+    },
+    {
+     "from": "High Camp",
+     "to": "Summit",
+     "minHours": 8,
+     "maxHours": 12
+    }
+   ],
+   "sources": [
+    "https://theuiaa.org/mountain-medicine/denali/"
+   ],
+   "detail": "All legs from UIAA mountain medicine page. Excludes carries and rest days."
+  },
+  {
+   "q": "Q165440",
+   "name": "Dhaulagiri",
+   "route": "Northeast Ridge (normal route)",
+   "start": {
+    "name": "Dhaulagiri Base Camp",
+    "elevationM": 4700
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1 (5900 m)",
+     "minHours": 4,
+     "maxHours": 7
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2 (6400-6600 m)",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3 (7300-7400 m)",
+     "minHours": 3,
+     "maxHours": 3
+    },
+    {
+     "from": "Camp 3",
+     "to": "Summit",
+     "minHours": 8,
+     "maxHours": 10
+    }
+   ],
+   "sources": [
+    "https://adventure14summit.com/trip/dhaulagiri-expedition/",
+    "https://www.mountainvibs.com/dhaulagiri-2023.html",
+    "https://explorersweb.com/dhaulagiri-climbing-guide/"
+   ],
+   "detail": "BC-C1 4-5 h normally (Sefland 2023) vs 7 h (Adventure14Summit itinerary). C1-C2 4-5 h and C2-C3 3 h from Adventure14Summit. Summit push 8-10 h from C3 from a guide quoted in search results; the Adventure14Summit '8 h' includes return, so the max relies on the 8-10 h figure. ExplorersWeb gives camp altitudes only. Some sources quote C2-C3 4-5 h (not read directly)."
+  },
+  {
+   "q": "Q3403",
+   "name": "Dufourspitze",
+   "route": "Swiss normal route via Monte Rosa Hut, Satteltole and West Ridge",
+   "start": {
+    "name": "Rotenboden (Gornergrat railway)",
+    "elevationM": 2815
+   },
+   "sections": [
+    {
+     "from": "Rotenboden",
+     "to": "Monte Rosa Hut",
+     "minHours": 3,
+     "maxHours": 4
+    },
+    {
+     "from": "Monte Rosa Hut",
+     "to": "Summit",
+     "minHours": 6,
+     "maxHours": 7
+    }
+   ],
+   "sources": [
+    "https://www.alpenverein.de/artikel/klassiker-dufourspitze_6a90ade4-d4d1-4a4a-af4f-cbf612675219",
+    "https://www.summitpost.org/dufourspitze/150756"
+   ],
+   "detail": "DAV: Rotenboden->hut 3 h, hut->summit 6 h; SummitPost: hut->summit 7 h, approach '3/4 hours' (read as 3-4)."
+  },
+  {
+   "q": "Q476313",
+   "name": "Dykh-Tau",
+   "route": "North Ridge (4B)",
+   "start": {
+    "name": "Bezengi alpine camp",
+    "elevationM": 2180
+   },
+   "sections": [
+    {
+     "from": "Bezengi",
+     "to": "Russkie Nochevki / Russian Camp (3550 m)",
+     "minHours": 4,
+     "maxHours": 4
+    },
+    {
+     "from": "Russkie Nochevki",
+     "to": "North Ridge saddle",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Saddle",
+     "to": "VCSPS bivouac (4480-4750 m)",
+     "minHours": 5,
+     "maxHours": 7
+    },
+    {
+     "from": "VCSPS",
+     "to": "Summit",
+     "minHours": 8,
+     "maxHours": 9
+    }
+   ],
+   "sources": [
+    "https://summitx.info/en/articles/64751550",
+    "https://madisonmountaineering.com/expedition/dykh-tau/"
+   ],
+   "detail": "Technical route; Madison gives Russian Camp->VCSPS 10-12 h (vs 9-13 h from summitx) and VCSPS-summit-VCSPS 9-10 h round trip. Our route start (4246 m) does not match Bezengi."
+  },
+  {
+   "q": "Q4425",
+   "name": "Eiger",
+   "route": "Mittellegi Ridge (most popular guided ascent)",
+   "start": {
+    "name": "Eismeer station (Jungfrau Railway)",
+    "elevationM": 3160
+   },
+   "sections": [
+    {
+     "from": "Eismeer station",
+     "to": "Mittellegi Hut (3355 m)",
+     "minHours": 2,
+     "maxHours": 4
+    },
+    {
+     "from": "Mittellegi Hut",
+     "to": "Summit",
+     "minHours": 4,
+     "maxHours": 4
+    }
+   ],
+   "sources": [
+    "https://explore-share.com/blog/eiger-climb-facts-information-routes-climate-difficulty-equipment-preparation-cost",
+    "https://www.outdoor.ch/en/outdoor-mountaineering/eiger-via-mittellegi-ridge/"
+   ],
+   "detail": "Explore-Share: Mittellegi is the most popular route; Eismeer-hut 3-4 h, hut-summit 4 h. Outdoor.ch: Eismeer-hut 2 h. The west flank (technically the 'normal route', mainly used for descent) has no reliable ascent times. Our data start (1610 m, Alpiglen area) does not match this route."
+  },
+  {
+   "q": "Q15127",
+   "name": "Finsteraarhorn",
+   "route": "Normal route (NW ridge via Hugisattel)",
+   "start": {
+    "name": "Jungfraujoch railway station",
+    "elevationM": 3454
+   },
+   "sections": [
+    {
+     "from": "Jungfraujoch",
+     "to": "Finsteraarhornhütte (3048 m)",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Finsteraarhornhütte",
+     "to": "Summit",
+     "minHours": 5,
+     "maxHours": 5
+    }
+   ],
+   "sources": [
+    "https://sac-cas.ch/en/huts-and-tours/sac-route-portal/finsteraarhornhuette-sac-2147000095/alpinism/from-the-jungfraujoch-137",
+    "https://www.summitpost.org/mountain/rock/150587/finsteraarhorn.html",
+    "https://www.mountain-forecast.com/peaks/Finsteraarhorn/climbing-notes"
+   ],
+   "detail": "Jungfraujoch-hut: SAC 5-6 h, SummitPost ~4 h. Hut-summit ~5 h (SummitPost); hut-Hugisattel ~3 h (Mountain-Forecast note). Our route start 3035 m is the hut; from the hut alone it is 5 h (300 min)."
+  },
+  {
+   "q": "Q187138",
+   "name": "Gasherbrum",
+   "route": "Japanese Couloir / NW face (normal route via Gasherbrum La)",
+   "start": {
+    "name": "Gasherbrum Base Camp",
+    "elevationM": 5000
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1 (5900 m)",
+     "minHours": 6,
+     "maxHours": 10
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2 (6400 m)",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3 (7100 m)",
+     "minHours": 5,
+     "maxHours": 7
+    },
+    {
+     "from": "Camp 3",
+     "to": "Summit",
+     "minHours": 8,
+     "maxHours": 12
+    }
+   ],
+   "sources": [
+    "https://globalsummitguide.com/gasherbrum-i-acclimatization-strategy/",
+    "https://explorersweb.com/gasherbrum-i-a-climbers-guide/"
+   ],
+   "detail": "Times from Global Summit Guide (secondary source), using the variant without the optional Camp 4 (C3->C4 3-4 h, C4->summit 5-8 h would give a similar total). ExplorersWeb confirms camp layout but gives few times. Wikidata label 'Gasherbrum' (8080 m) treated as Gasherbrum I."
+  },
+  {
+   "q": "Q186853",
+   "name": "Gasherbrum II",
+   "route": "Southwest Ridge (normal route)",
+   "start": {
+    "name": "Gasherbrum Base Camp",
+    "elevationM": 5170
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1",
+     "minHours": 7,
+     "maxHours": 8
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2",
+     "minHours": 3,
+     "maxHours": 4
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3",
+     "minHours": 3,
+     "maxHours": 4
+    },
+    {
+     "from": "Camp 3",
+     "to": "Summit",
+     "minHours": 8,
+     "maxHours": 10
+    }
+   ],
+   "sources": [
+    "https://project-himalaya.com/2010-2000/8000m-gasherbrum-2.html",
+    "https://summitpost.org/classic-sw-ridge/166218"
+   ],
+   "detail": "Camp 4 is optional/rarely used, so summit push from Camp 3. SummitPost says BC-C1 normally ~5 h (3-10 h) and upper legs shorter in the author's climb; Project Himalaya figures used for all legs for consistency."
+  },
+  {
+   "q": "Q582128",
+   "name": "Gyachung Kang",
+   "route": "Normal route from Nepal side (Ngozumpa / Gyazumba glacier base camp)",
+   "start": {
+    "name": "Base Camp",
+    "elevationM": 5300
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1",
+     "minHours": 5,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 3",
+     "to": "Summit",
+     "minHours": 8,
+     "maxHours": 12
+    }
+   ],
+   "sources": [
+    "https://marveltreks.com/trip/gyachung-kang-expedition"
+   ],
+   "detail": "Single commercial itinerary; rarely climbed peak. Summit leg 8-12 h is stated as summit and return to Camp 3, so it overstates ascent-only time."
+  },
+  {
+   "q": "Q200935",
+   "name": "Huascarán",
+   "route": "Normal route via the Garganta (Huascarán Sur)",
+   "start": {
+    "name": "Base Camp above Musho",
+    "elevationM": 4300
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1",
+     "minHours": 5,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2 (Garganta)",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 2",
+     "to": "Summit",
+     "minHours": 6.5,
+     "maxHours": 7
+    }
+   ],
+   "sources": [
+    "https://mountainfyi.com/expedition/huascaran-5-day-normal",
+    "https://www.summitpost.org/huascaran-sur/climbers-log/150254",
+    "https://www.countryhighpoints.com/huascaran-sur-peru-highpoint/"
+   ],
+   "detail": "Musho to BC is ~6 h but excluded per base-camp rule. C1-C2: 5 h (mountainfyi), ~4 h breaking trail (countryhighpoints). C2-summit 6.5-7 h from SummitPost logs; a 2026 party breaking trail took ~13 h (10pm-11am)."
+  },
+  {
+   "q": "Q148521",
+   "name": "Illimani",
+   "route": "Normal route (West Ridge via Nido de Condores)",
+   "start": {
+    "name": "Puente Roto base camp (road end)",
+    "elevationM": 4400
+   },
+   "sections": [
+    {
+     "from": "Puente Roto",
+     "to": "Nido de Condores (5450 m)",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Nido de Condores",
+     "to": "Pico Sur summit",
+     "minHours": 4.5,
+     "maxHours": 5.5
+    }
+   ],
+   "sources": [
+    "https://www.summitpost.org/route/156566/normal-route.html",
+    "https://www.alpineascents.com/climbs/great-peaks-bolivia/itinerary/",
+    "https://summitpost.org/illimani/climbers-log/151028"
+   ],
+   "detail": "Guides drive to Puente Roto (Alpine Ascents); from Pinaya add 3-4 h walk. Nido-summit from climber logs (4.5 h, 5.5 h, 5.5 h)."
+  },
+  {
+   "q": "Q41413",
+   "name": "Ismoil Somoni Peak",
+   "route": "Borodkin Spur route via Pamir Firn Plateau and Peak Dushanbe",
+   "start": {
+    "name": "Moskvina Base Camp",
+    "elevationM": 4300
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1 (~5100-5300 m)",
+     "minHours": 4,
+     "maxHours": 7
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2 (~5800 m)",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3 (Pamir Plateau ~6100 m)",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 3",
+     "to": "Camp 4 (~6900 m, Peak Dushanbe)",
+     "minHours": 7,
+     "maxHours": 8
+    },
+    {
+     "from": "Camp 4",
+     "to": "Summit",
+     "minHours": 5.5,
+     "maxHours": 6
+    }
+   ],
+   "sources": [
+    "https://centralasia-adventures.com/en/mountaineering/mountaineering_and_expeditions_tours_in_tajikistan/communism_peak.html",
+    "https://marveltreks.com/trip/ismoil-somoni-expedition/",
+    "https://countryhighpoints.com/pik-kommunizma-ismoil-somoni-24590ft"
+   ],
+   "detail": "Combined operators: BC-C1 4-5 h (Marvel Treks) to 6-7 h (Asia Adventures); C1-C2 4-5 h; C2-C3 4-5 h (Marvel); C3-C4 7-8 h (Asia Adventures); C4-summit 5.5 h trip report (countryhighpoints) to ~6 h (Expeditions Unlimited). Camp altitudes differ by operator; lower confidence."
+  },
+  {
+   "q": "Q664059",
+   "name": "Iztaccihuatl",
+   "route": "La Joya route (Arista del Sol, via Grupo de los Cien hut)",
+   "start": {
+    "name": "La Joya",
+    "elevationM": 3950
+   },
+   "sections": [
+    {
+     "from": "La Joya",
+     "to": "Summit",
+     "minHours": 5,
+     "maxHours": 8
+    }
+   ],
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/150193/iztaccihuatl.html"
+   ],
+   "detail": "SummitPost: 5-8 h trip to summit from La Joya drop-off. Logs give ~2.5 h La Joya->hut and ~4 h hut->summit, consistent."
+  },
+  {
+   "q": "Q332762",
+   "name": "Jengish Chokusu",
+   "route": "Normal route via Dikiy Pass and West Ridge (Pobeda West)",
+   "start": {
+    "name": "South Inylchek Base Camp",
+    "elevationM": 3995
+   },
+   "sections": [
+    {
+     "from": "South Inylchek BC",
+     "to": "Camp 1 below Dikiy Pass",
+     "minHours": 5,
+     "maxHours": 10
+    },
+    {
+     "from": "Camp 1",
+     "to": "Dikiy Pass (5200 m)",
+     "minHours": 5,
+     "maxHours": 7
+    },
+    {
+     "from": "Dikiy Pass ridge",
+     "to": "Black triangle (camps 6000-6700 m)",
+     "minHours": 8,
+     "maxHours": 16
+    },
+    {
+     "from": "Black triangle",
+     "to": "Pobeda West (6918 m)",
+     "minHours": 4,
+     "maxHours": 8
+    },
+    {
+     "from": "Pobeda West",
+     "to": "Obelisk shelter",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Obelisk",
+     "to": "Summit",
+     "minHours": 4,
+     "maxHours": 8
+    }
+   ],
+   "sources": [
+    "https://leninpeak.net/en/program-of-ascent-to-pobeda-peak-7439-m/"
+   ],
+   "detail": "Single operator source with wide ranges; the Camp1->Dikiy Pass time is a sum of stated sub-sections and the page's camp numbering is inconsistent. Treat as rough."
+  },
+  {
+   "q": "Q15312",
+   "name": "Jungfrau",
+   "route": "Normal route via Rottalsattel (SE ridge)",
+   "start": {
+    "name": "Jungfraujoch railway station",
+    "elevationM": 3454
+   },
+   "sections": [
+    {
+     "from": "Jungfraujoch",
+     "to": "Monchsjoch Hut (3650 m)",
+     "minHours": 0.75,
+     "maxHours": 1.25
+    },
+    {
+     "from": "Monchsjoch Hut",
+     "to": "Summit (via Rottalsattel)",
+     "minHours": 4,
+     "maxHours": 5
+    }
+   ],
+   "sources": [
+    "https://sac-cas.ch/en/huts-and-tours/sac-route-portal/moenchsjochhuette-2147000178/alpinism/from-the-jungfraujoch-1378",
+    "https://www.bergwelten.com/t/b/27675"
+   ],
+   "detail": "Railway to Jungfraujoch is the normal approach, so start at its top station. SAC: Jungfraujoch-hut 0:45-1:15; Bergwelten: hut-summit ca. 4-5 h (starting from Sphinx instead saves ~0.5 h). Explore-Share says ~4 h; our data start (858 m) is far below the railway top."
+  },
+  {
+   "q": "Q43512",
+   "name": "K2",
+   "route": "Abruzzi Spur (SE Ridge)",
+   "start": {
+    "name": "K2 Base Camp (Godwin-Austen Glacier)",
+    "elevationM": 5000
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Advanced Base Camp",
+     "minHours": 2,
+     "maxHours": 3
+    },
+    {
+     "from": "ABC",
+     "to": "Camp 1 (6050 m)",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2 (6700 m)",
+     "minHours": 5,
+     "maxHours": 7
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3 (7200 m)",
+     "minHours": 2,
+     "maxHours": 4
+    },
+    {
+     "from": "Camp 3",
+     "to": "Camp 4 / Shoulder (7600 m)",
+     "minHours": 3,
+     "maxHours": 3
+    },
+    {
+     "from": "Camp 4",
+     "to": "Summit",
+     "minHours": 10,
+     "maxHours": 16
+    }
+   ],
+   "sources": [
+    "https://www.alanarnette.com/2020/12/23/k2-winter-on-the-abruzzi/",
+    "https://summitpost.org/the-abruzzi-spur-south-east-ridge/159540",
+    "https://adventure14summit.com/?p=990"
+   ],
+   "detail": "Legs from Alan Arnette's table. His C4-summit figure (10-16 h) is labelled 'round trip'; SummitPost says the summit bid takes 12-24 h, so 10-16 h was kept as a conservative ascent figure. Adventure14Summit gives longer middle legs (C1-C2 5-8 h, C2-C3 7-10 h)."
+  },
+  {
+   "q": "Q82019",
+   "name": "Kanchenjunga",
+   "route": "Southwest Face (Yalung Glacier, Nepal)",
+   "start": {
+    "name": "Base Camp (Yalung Glacier)",
+    "elevationM": 5400
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1",
+     "minHours": 5,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 3",
+     "to": "Camp 4",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 4",
+     "to": "Summit",
+     "minHours": 11,
+     "maxHours": 14
+    }
+   ],
+   "sources": [
+    "https://marveltreks.com/trip/kanchenjunga-expedition/",
+    "https://www.expeditions-unlimited.com/en/expeditions/himalayas/climb-kangchenjunga-8586-meters-nepal",
+    "https://global.blackyak.com/en/blogs/news/kanchenjunga-2023"
+   ],
+   "detail": "Lower legs only from one operator itinerary (Marvel Treks). Summit leg: ~11 h (Expeditions Unlimited, 10pm-9am) to ~13h45 (Black Yak 2023 report); other sources cite 15-20 h of effort but that seems to include return. Camp altitudes vary by source (BC 5100-5500 m). Our route start 4750 m is below the usual BC."
+  },
+  {
+   "q": "Q211529",
+   "name": "Khan Tengri",
+   "route": "Pogrebetsky (classic south) route from South Inylchek",
+   "start": {
+    "name": "South Inylchek Base Camp",
+    "elevationM": 4000
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1 (~4200 m)",
+     "minHours": 2.5,
+     "maxHours": 2.5
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2 (~5300 m)",
+     "minHours": 6,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3 (~5900 m saddle)",
+     "minHours": 2.67,
+     "maxHours": 2.67
+    },
+    {
+     "from": "Camp 3",
+     "to": "Summit",
+     "minHours": 10,
+     "maxHours": 13
+    }
+   ],
+   "sources": [
+    "https://www.philippegatta.com/khan-tengri-kyrgyzstan/",
+    "https://explorersweb.com/one-death-one-close-call-khan-tengri/"
+   ],
+   "detail": "Leg times from Philippe Gatta's trip report (moving time; C2-C3 2h40). C3-summit 10 h (Gatta) to 13 h (Supergan, ExplorersWeb). Single trip reports; no guide table found."
+  },
+  {
+   "q": "Q838587",
+   "name": "Lenin Peak",
+   "route": "Normal route via Lenin Glacier and Razdelnaya",
+   "start": {
+    "name": "Achik Tash Base Camp",
+    "elevationM": 3600
+   },
+   "sections": [
+    {
+     "from": "Achik Tash Base Camp",
+     "to": "Advanced Base Camp (Camp 1)",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Advanced Base Camp",
+     "to": "Camp 2",
+     "minHours": 4,
+     "maxHours": 7
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3",
+     "minHours": 3,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 3",
+     "to": "Camp 4",
+     "minHours": 2,
+     "maxHours": 3
+    },
+    {
+     "from": "Camp 4",
+     "to": "Summit",
+     "minHours": 5,
+     "maxHours": 6
+    }
+   ],
+   "sources": [
+    "https://www.theuiaa.org/mountain-medicine/lenin-peak",
+    "https://summitpost.org/route/222586/normal-razdelnaya-col.html"
+   ],
+   "detail": "UIAA page gives every leg. Our route start 4129 m is near ABC (4200-4400 m); starting at ABC instead gives 14-22 h (midpoint 1080 min). Many parties skip Camp 4 (Adventure Peaks: 10-13 h from Camp 3)."
+  },
+  {
+   "q": "Q168702",
+   "name": "Lhotse",
+   "route": "Lhotse Face / Lhotse Couloir (normal route, shares Everest South Col route to C3)",
+   "start": {
+    "name": "Everest Base Camp",
+    "elevationM": 5364
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1 (Khumbu Icefall)",
+     "minHours": 3,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2",
+     "minHours": 2,
+     "maxHours": 3
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3",
+     "minHours": 3,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 3",
+     "to": "Lhotse Camp 4 (~7800 m)",
+     "minHours": 3,
+     "maxHours": 3
+    },
+    {
+     "from": "Camp 4",
+     "to": "Summit (Lhotse Couloir)",
+     "minHours": 6,
+     "maxHours": 8
+    }
+   ],
+   "sources": [
+    "https://www.alanarnette.com/everest-home/everest-south-col-route/",
+    "https://issuu.com/adventureconsultants/docs/lhotse_expedition/10"
+   ],
+   "detail": "BC-C3 legs from Alan Arnette's Everest South Col page (shared route). C3-C4 ~3 h and C4-summit 6-8 h from Adventure Consultants Lhotse trip notes, seen as search excerpts (the fetched page body did not show these figures), so moderate confidence."
+  },
+  {
+   "q": "Q422713",
+   "name": "Licancabur",
+   "route": "Northeast (Bolivian) normal route from near Laguna Verde",
+   "start": {
+    "name": "Trailhead near Laguna Verde (4x4 drop-off)",
+    "elevationM": 4620
+   },
+   "sections": [
+    {
+     "from": "Trailhead",
+     "to": "Summit",
+     "minHours": 7,
+     "maxHours": 9
+    }
+   ],
+   "sources": [
+    "https://explore-share.com/trip/ascent-licancabur-san-pedro-atacama",
+    "https://globalsummitguide.com/mountains-licancabur-bolivia-chile/"
+   ],
+   "detail": "Explore-Share 7-9 h; Global Summit Guide recent reports 7-8 h. A SummitPost log reports ~5 h (faster party)."
+  },
+  {
+   "q": "Q214916",
+   "name": "Llullaillaco",
+   "route": "Chilean normal route (NW / Inca route)",
+   "start": {
+    "name": "Base camp",
+    "elevationM": 4500
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1 (~5100 m)",
+     "minHours": 3,
+     "maxHours": 4
+    },
+    {
+     "from": "Camp 1",
+     "to": "High Camp (~5600-5700 m)",
+     "minHours": 3,
+     "maxHours": 3
+    },
+    {
+     "from": "High Camp",
+     "to": "Summit",
+     "minHours": 5,
+     "maxHours": 8
+    }
+   ],
+   "sources": [
+    "https://www.raicesandinas.com/en/package/escalada-a-llullaillaco/",
+    "https://summitpost.org/chile-nw-route/185668"
+   ],
+   "detail": "BC-C1 and C1-HC from Raices Andinas itinerary; HC-summit 5-8 h from SummitPost (operator gives only 10-15 h round trip). Trip logs report 3.5-5 h from high camp."
+  },
+  {
+   "q": "Q169986",
+   "name": "Makalu",
+   "route": "Southeast Ridge / Makalu La (normal route, Nepal)",
+   "start": {
+    "name": "Advanced Base Camp",
+    "elevationM": 5800
+   },
+   "sections": [
+    {
+     "from": "Advanced Base Camp",
+     "to": "Camp 1",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3 (Makalu La)",
+     "minHours": 5,
+     "maxHours": 7
+    },
+    {
+     "from": "Camp 3",
+     "to": "Camp 4",
+     "minHours": 5,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 4",
+     "to": "Summit",
+     "minHours": 12,
+     "maxHours": 16
+    }
+   ],
+   "sources": [
+    "https://namas-adventure-lcgy.squarespace.com/makalu-8463m-expedition",
+    "https://explorersweb.com/makalu-a-climbers-guide/"
+   ],
+   "detail": "Leg times from Namas Adventure strategy list (one operator). ExplorersWeb gives C1->C2 2-3 h and C2->C3 6-8 h, broadly consistent. Same operator's FAQ gives summit 6-8 h, so summit leg is uncertain. Camp altitudes vary between sources."
+  },
+  {
+   "q": "Q170070",
+   "name": "Manaslu",
+   "route": "Northeast Face (normal route from Samagaon)",
+   "start": {
+    "name": "Manaslu Base Camp",
+    "elevationM": 4800
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3",
+     "minHours": 3,
+     "maxHours": 4
+    },
+    {
+     "from": "Camp 3",
+     "to": "Camp 4",
+     "minHours": 6,
+     "maxHours": 7
+    },
+    {
+     "from": "Camp 4",
+     "to": "Summit",
+     "minHours": 6,
+     "maxHours": 7
+    }
+   ],
+   "sources": [
+    "https://highlandexpeditions.com/package/manaslu-expedition/",
+    "https://asianhikingteam.com/manaslu-expedition"
+   ],
+   "detail": "Highland Expeditions gives all legs (C4 to false summit 6-7 h; extra time to true summit not stated). Asian Hiking Team agrees on lower legs (4-6, 4-5, 3-4 h). BC altitude 4700-4900 m by source."
+  },
+  {
+   "q": "Q1374",
+   "name": "Matterhorn",
+   "route": "Hörnli Ridge",
+   "start": {
+    "name": "Schwarzsee (cable car)",
+    "elevationM": 2583
+   },
+   "sections": [
+    {
+     "from": "Schwarzsee",
+     "to": "Hörnlihütte (3260 m)",
+     "minHours": 1.5,
+     "maxHours": 2.25
+    },
+    {
+     "from": "Hörnlihütte",
+     "to": "Summit",
+     "minHours": 4,
+     "maxHours": 5
+    }
+   ],
+   "sources": [
+    "https://zermatt.swiss/en/p/hoernli-trail-nr-27-01tVj000005EwSkIAK",
+    "https://hoernlihuette.ch/climb/?lang=en"
+   ],
+   "detail": "Hut site: ascent usually 4-5 h (guided pace). Slower parties often take 5-6 h."
+  },
+  {
+   "q": "Q572865",
+   "name": "Misti",
+   "route": "Aguada Blanca (eastern approach)",
+   "start": {
+    "name": "Aguada Blanca trailhead",
+    "elevationM": 3700
+   },
+   "sections": [
+    {
+     "from": "Trailhead",
+     "to": "Monte Blanco camp (4700-4800 m)",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Monte Blanco camp",
+     "to": "Summit",
+     "minHours": 5,
+     "maxHours": 6
+    }
+   ],
+   "sources": [
+    "https://www.summitpost.org/route/167614/aguada-blanca-or-eastern-approach.html",
+    "https://www.andeantrails.co.uk/tour/climb-misti-volcano/"
+   ],
+   "detail": "SummitPost gives 4 h (and 5-6 h in another entry) to camp and 5-6 h to summit; Andean Trails summit trek 5-6 h."
+  },
+  {
+   "q": "Q586212",
+   "name": "Monte Pissis",
+   "route": "Normal route (east/north side from Pissis East base camp)",
+   "start": {
+    "name": "Pissis East Base Camp (vehicle access)",
+    "elevationM": 4600
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1 (~5300 m)",
+     "minHours": 3.75,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2 / high camp (~6300 m)",
+     "minHours": 5,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 2",
+     "to": "Summit",
+     "minHours": 3,
+     "maxHours": 4
+    }
+   ],
+   "sources": [
+    "https://summitpost.org/pissis/climbers-log/151943",
+    "https://www.summitpost.org/route/164620/normal-route-north.html"
+   ],
+   "detail": "Mostly climber-log timings (Rimlinger: 3h45, 5h, 4h; Baschung: 3-4 h from 6267 m high camp). SummitPost route gives 3-5 h BC to ABC. A guide page (not read) says the summit push can take up to 8 h; data thin."
+  },
+  {
+   "q": "Q72303",
+   "name": "Mount Ararat",
+   "route": "South route",
+   "start": {
+    "name": "Roadhead near Eli/Cevirme village",
+    "elevationM": 2150
+   },
+   "sections": [
+    {
+     "from": "Roadhead",
+     "to": "Camp 1 (~3200 m)",
+     "minHours": 3,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2 (~4200 m)",
+     "minHours": 3,
+     "maxHours": 4
+    },
+    {
+     "from": "Camp 2",
+     "to": "Summit",
+     "minHours": 6,
+     "maxHours": 7
+    }
+   ],
+   "sources": [
+    "https://www.jagged-globe.co.uk/trek/i/mount+ararat.html",
+    "https://www.summitpost.org/mount-ararat-a-r-da/339572"
+   ],
+   "detail": "Jagged Globe: roadhead-C1 4 h, C1-C2 3-4 h, C2-summit 6-7 h; SummitPost: trailhead-C1 3-5 h, C1-C2 3-4 h. Acclimatization day not counted."
+  },
+  {
+   "q": "Q43105",
+   "name": "Mount Elbrus",
+   "route": "South route from Garabashi (Barrels)",
+   "start": {
+    "name": "Garabashi / Barrels",
+    "elevationM": 3800
+   },
+   "sections": [
+    {
+     "from": "Barrels",
+     "to": "West summit",
+     "minHours": 6,
+     "maxHours": 9
+    }
+   ],
+   "sources": [
+    "https://summitpost.org/standard-route-south-face-azau-valley/165446"
+   ],
+   "detail": "SummitPost: 6-9 h up from the Barrels on foot (Barrels-Diesel hut ~1 h within this). Cable car to Garabashi is the normal approach; many guided groups shorten the day with a snowcat to Pastukhov Rocks (not counted)."
+  },
+  {
+   "q": "Q275662",
+   "name": "Mount Hood",
+   "route": "South Side (Hogsback / Pearly Gates or Old Chute)",
+   "start": {
+    "name": "Timberline Lodge",
+    "elevationM": 1790
+   },
+   "sections": [
+    {
+     "from": "Timberline Lodge",
+     "to": "Summit",
+     "minHours": 4,
+     "maxHours": 9
+    }
+   ],
+   "sources": [
+    "https://www.mountainshop.net/climbing-mount-hood-permits-and-planning/",
+    "https://www.summitpost.org/route/155408/south-side-hogsback-.html"
+   ],
+   "detail": "Mountain Shop: trained climbers 4-7 h, others 6-9 h to summit. SummitPost: average round trip ~9 h."
+  },
+  {
+   "q": "Q207680",
+   "name": "Mount Kazbek",
+   "route": "Normal route from Georgia (Gergeti Glacier)",
+   "start": {
+    "name": "Gergeti Trinity Church",
+    "elevationM": 2170
+   },
+   "sections": [
+    {
+     "from": "Gergeti Church",
+     "to": "Bethlemi Hut / Meteo station (3670 m)",
+     "minHours": 4,
+     "maxHours": 4.5
+    },
+    {
+     "from": "Bethlemi Hut",
+     "to": "Summit",
+     "minHours": 5,
+     "maxHours": 6
+    }
+   ],
+   "sources": [
+    "https://Summitpost.org/mount-kazbek-normal-route/1004184"
+   ],
+   "detail": "Hut-summit derived from SummitPost sub-legs (hut->ABC 0.5-0.7 h, ABC->cross 0.3 h, ABC->summit 4-5 h). Many start by car at the church; Stepantsminda (~1750 m) adds ~1.5 h."
+  },
+  {
+   "q": "Q172070",
+   "name": "Mount Kenya",
+   "route": "Sirimon approach + North Face Standard Route to Batian",
+   "start": {
+    "name": "Sirimon Gate",
+    "elevationM": 2650
+   },
+   "sections": [
+    {
+     "from": "Sirimon Gate",
+     "to": "Old Moses Camp (3300 m)",
+     "minHours": 3,
+     "maxHours": 4
+    },
+    {
+     "from": "Old Moses Camp",
+     "to": "Shipton's Camp (4200 m)",
+     "minHours": 6,
+     "maxHours": 8
+    },
+    {
+     "from": "Shipton's Camp",
+     "to": "Batian summit (5199 m)",
+     "minHours": 6,
+     "maxHours": 10
+    }
+   ],
+   "sources": [
+    "https://bookatrekking.com/en/trek/naro-moru-sirimon-4-days/",
+    "https://summitpost.org/normal-route-of-the-ne-side-of-the-batian/258417",
+    "https://www.adventurealternative.com/mount-kenya-batian-peak/"
+   ],
+   "detail": "Batian (5199 m) is a technical rock climb (~20 pitches); trekkers stop at Point Lenana (4985 m, ~3 h from Shipton's). Approach times from operator itineraries seen in search (3-4 h, 6-8 h). Shipton's-Batian 6-7 h (UKClimbing logbook, paywalled, seen via search) to 10 h (theCrag, via search); Adventure Alternative says 11-13 h incl. abseil. Weakest data in this batch."
+  },
+  {
+   "q": "Q194057",
+   "name": "Mount Rainier",
+   "route": "Disappointment Cleaver",
+   "start": {
+    "name": "Paradise",
+    "elevationM": 1650
+   },
+   "sections": [
+    {
+     "from": "Paradise",
+     "to": "Camp Muir (3072 m)",
+     "minHours": 5,
+     "maxHours": 7
+    },
+    {
+     "from": "Camp Muir",
+     "to": "Ingraham Flats (3414 m)",
+     "minHours": 1,
+     "maxHours": 1.5
+    },
+    {
+     "from": "Ingraham Flats",
+     "to": "Columbia Crest summit",
+     "minHours": 4,
+     "maxHours": 6
+    }
+   ],
+   "sources": [
+    "https://www.alpineascents.com/climbs/mount-rainier-climb-muir/itinerary/",
+    "https://www.alanarnette.com/climbs/rainierfaq.php"
+   ],
+   "detail": "Alpine Ascents itinerary legs. Arnette: Paradise-Muir ~5 h, Muir-summit 6-8 h (consistent). Many guided teams go Muir-summit directly without Ingraham camp."
+  },
+  {
+   "q": "Q221666",
+   "name": "Mount Stanley",
+   "route": "Central Circuit to Margherita Peak (Uganda)",
+   "start": {
+    "name": "Nyakalengija trailhead",
+    "elevationM": 1615
+   },
+   "sections": [
+    {
+     "from": "Nyakalengija",
+     "to": "Nyabitaba Hut",
+     "minHours": 4,
+     "maxHours": 7
+    },
+    {
+     "from": "Nyabitaba Hut",
+     "to": "John Matte Hut",
+     "minHours": 5,
+     "maxHours": 5
+    },
+    {
+     "from": "John Matte Hut",
+     "to": "Bujuku Hut",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Bujuku Hut",
+     "to": "Elena Hut",
+     "minHours": 6,
+     "maxHours": 7
+    },
+    {
+     "from": "Elena Hut",
+     "to": "Margherita Peak",
+     "minHours": 3,
+     "maxHours": 5
+    }
+   ],
+   "sources": [
+    "https://summitpost.org/rwenzori-central-circuit-margherita-peak/925627",
+    "https://www.kabiraugandasafaris.com/7-days-rwenzori-trekking.html"
+   ],
+   "detail": "Multi-day hut trek treated as trailhead start. Other operators give Nyabitaba->John Matte 7-8 h (not read). If starting at Elena Hut (our start 4482 m), only the last leg applies: 3 h (Wielochowski guidebook, cited in a log) to ~5 h (SummitPost report)."
+  },
+  {
+   "q": "Q630579",
+   "name": "Muztagh Ata",
+   "route": "West Face normal route",
+   "start": {
+    "name": "Base Camp",
+    "elevationM": 4400
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1",
+     "minHours": 2,
+     "maxHours": 4
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2",
+     "minHours": 3,
+     "maxHours": 7
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3",
+     "minHours": 2,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 3",
+     "to": "Summit",
+     "minHours": 4,
+     "maxHours": 10
+    }
+   ],
+   "sources": [
+    "https://www.summitpost.org/view_object.php?object_id=158880"
+   ],
+   "detail": "All legs from SummitPost normal-route page (BC 4400, C1 ~5300, C2 6200, C3 6800 m). Our route start 6186 m is near Camp 2, far above BC; if the app keeps that start, only C2->summit (6-16 h) applies."
+  },
+  {
+   "q": "Q16525",
+   "name": "Mönch",
+   "route": "Southeast Ridge (normal route) from Jungfraujoch",
+   "start": {
+    "name": "Jungfraujoch station",
+    "elevationM": 3454
+   },
+   "sections": [
+    {
+     "from": "Jungfraujoch",
+     "to": "Mönchsjoch Hut",
+     "minHours": 0.75,
+     "maxHours": 1.25
+    },
+    {
+     "from": "Mönchsjoch Hut",
+     "to": "Summit",
+     "minHours": 3,
+     "maxHours": 3
+    }
+   ],
+   "sources": [
+    "https://sac-cas.ch/en/huts-and-tours/sac-route-portal/moenchsjochhuette-2147000178/alpinism/from-the-jungfraujoch-1378",
+    "https://www.swissinfo.ch/eng/moenchsjoch-hut-to-bergli-hut--with-attempt-on-moench-summit-4-099m-/2146292"
+   ],
+   "detail": "Many parties go directly from Jungfraujoch to the ridge base (~45 min, SummitPost) without the hut; total similar."
+  },
+  {
+   "q": "Q130736",
+   "name": "Nanga Parbat",
+   "route": "Kinshofer route (Diamir Face)",
+   "start": {
+    "name": "Diamir Base Camp",
+    "elevationM": 4100
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1 (~4600 m)",
+     "minHours": 5,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2 (~5900 m)",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3 (~6750 m)",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 3",
+     "to": "Camp 4 (~7200 m)",
+     "minHours": 3,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 4",
+     "to": "Summit",
+     "minHours": 8,
+     "maxHours": 10
+    }
+   ],
+   "sources": [
+    "https://sevensummittreks.com/page/mt-nanga-parbat-expedition-8125m.html",
+    "https://everest.pe/nanga-parbat-expedition-8125m/"
+   ],
+   "detail": "Seven Summit Treks itinerary (mirrored by everest.pe) gives C2-C3 as both 4-5 h and 5-6 h; used 4-6. Hinkes (AJ 1999) mentions ~10 h BC to C2 with heavy load, consistent."
+  },
+  {
+   "q": "Q272593",
+   "name": "Nevado Sajama",
+   "route": "Northwest/West ridge normal route",
+   "start": {
+    "name": "Base camp (Sajama, Rio Aychunta)",
+    "elevationM": 4800
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "High Camp (5700 m)",
+     "minHours": 5,
+     "maxHours": 6
+    },
+    {
+     "from": "High Camp",
+     "to": "Summit",
+     "minHours": 4,
+     "maxHours": 6
+    }
+   ],
+   "sources": [
+    "https://bolivianmountains.com/trips/climbing/sajama/",
+    "https://www.summitpost.org/sajama/climbers-log/150954/d-5854",
+    "https://summitpost.org/route/157546/west-glacier-southwest-ridge-normal-.html"
+   ],
+   "detail": "High camp to summit 4-6 h from SummitPost climber logs (search summaries); SummitPost route page gives 8-10 h from base camp to summit overall, consistent."
+  },
+  {
+   "q": "Q233836",
+   "name": "Ojos del Salado",
+   "route": "Ruta Normal (Chile)",
+   "start": {
+    "name": "Refugio Atacama",
+    "elevationM": 5250
+   },
+   "sections": [
+    {
+     "from": "Refugio Atacama",
+     "to": "Refugio Tejos (5820 m)",
+     "minHours": 1,
+     "maxHours": 4
+    },
+    {
+     "from": "Refugio Tejos",
+     "to": "Summit",
+     "minHours": 7,
+     "maxHours": 7
+    }
+   ],
+   "sources": [
+    "https://www.summitpost.org/route/167624/ruta-normal-chile.html",
+    "https://summitpost.org/ojos-del-salado-tips-and-details/1049084"
+   ],
+   "detail": "Atacama is the usual base camp (many reach Tejos by 4WD). Tejos-summit ~7 h (tips page); other reports give 6-8 h. Our route start (5812 m) is near Tejos; if starting from Tejos, use 7 h only."
+  },
+  {
+   "q": "Q255010",
+   "name": "Parinacota",
+   "route": "Normal route from the Bolivian (Sajama) side, via high base camp",
+   "start": {
+    "name": "High base camp (4x4 road end)",
+    "elevationM": 5100
+   },
+   "sections": [
+    {
+     "from": "High base camp",
+     "to": "Summit",
+     "minHours": 5,
+     "maxHours": 7
+    }
+   ],
+   "sources": [
+    "https://www.novo-monde.com/en/parinacota-volcano-bolivia",
+    "https://summitpost.org/ruta-normal-bolivia/877179"
+   ],
+   "detail": "Novo-Monde: ~5 h from 5100 m camp (reached by 4x4). Search results cite 7 h from BC (SummitPost log) and 6-7 h on Chilean guided trips. Our route start 4856 m is ~250 m lower than the usual 4x4 high camp."
+  },
+  {
+   "q": "Q213704",
+   "name": "Pico Bolívar",
+   "route": "Ruta Weiss (normal route) from Pico Espejo",
+   "start": {
+    "name": "Pico Espejo cable car top station",
+    "elevationM": 4765
+   },
+   "sections": [
+    {
+     "from": "Pico Espejo",
+     "to": "Summit",
+     "minHours": 6,
+     "maxHours": 6
+    }
+   ],
+   "sources": [
+    "https://armchairmountaineer.com/highest-mountain-in-venecuela",
+    "https://globalsummitguide.com/mountains-pico-bolivar-venezuela/"
+   ],
+   "detail": "Low confidence: only Armchair Mountaineer gives 'about 6 hours' (start point implied Pico Espejo). Global Summit Guide: a July 2026 party took ~11 h round trip from a ~4200 m camp because the Pico Espejo cable section was closed for maintenance."
+  },
+  {
+   "q": "Q15132",
+   "name": "Piz Bernina",
+   "route": "Spallagrat via Fortezza ridge and Rifugio Marco e Rosa",
+   "start": {
+    "name": "Diavolezza (cable car top)",
+    "elevationM": 2973
+   },
+   "sections": [
+    {
+     "from": "Diavolezza",
+     "to": "Rifugio Marco e Rosa (3597 m)",
+     "minHours": 6.5,
+     "maxHours": 6.5
+    },
+    {
+     "from": "Marco e Rosa",
+     "to": "Summit via Spallagrat",
+     "minHours": 2.5,
+     "maxHours": 2.5
+    }
+   ],
+   "sources": [
+    "https://www.hoehenrausch.de/huetten/diavolezza/"
+   ],
+   "detail": "Hut-summit derived (9 h Diavolezza-summit minus 6.5 h to hut). Biancograt from Tschierva hut is the famous alternative but not the easiest normal route."
+  },
+  {
+   "q": "Q1045888",
+   "name": "Puncak Jaya",
+   "route": "Carstensz Pyramid normal route (North Face, with Tyrolean traverse)",
+   "start": {
+    "name": "Yellow Valley Base Camp",
+    "elevationM": 4270
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Summit",
+     "minHours": 6,
+     "maxHours": 10
+    }
+   ],
+   "sources": [
+    "https://explorersweb.com/carstensz-pyramid-a-climbers-guide/",
+    "https://www.alanarnette.com/7summits/carstenszfaq.php"
+   ],
+   "detail": "Wikidata item at 4884 m is Carstensz Pyramid (Puncak Jaya). ExplorersWeb guide: 6-10 h up; Alan Arnette's own ascent 4h45. Used guide range."
+  },
+  {
+   "q": "Q14052",
+   "name": "Sangay volcano",
+   "route": "Normal route (southwest face) from La Playa",
+   "start": {
+    "name": "La Playa camp/shelter",
+    "elevationM": 3600
+   },
+   "sections": [
+    {
+     "from": "La Playa",
+     "to": "Summit",
+     "minHours": 6,
+     "maxHours": 7
+    }
+   ],
+   "sources": [
+    "https://summitpost.org/normal-route-southwest-face/167514"
+   ],
+   "detail": "Treated as an expedition-style peak: La Playa is the base camp reached after a 2-3 day approach trek from Guargalla/Alao (approach not counted, like Everest's trek to BC). A tour itinerary gives 7-8 h. Data from SummitPost dated ~2005."
+  },
+  {
+   "q": "Q105124",
+   "name": "Shishapangma",
+   "route": "North side normal route (via ABC and NW ridge to central summit)",
+   "start": {
+    "name": "Chinese Base Camp",
+    "elevationM": 5000
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Advanced Base Camp (5600 m)",
+     "minHours": 4,
+     "maxHours": 6
+    },
+    {
+     "from": "ABC",
+     "to": "Camp 1 (~6400 m)",
+     "minHours": 6,
+     "maxHours": 8
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2 (~7000 m)",
+     "minHours": 4,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 2",
+     "to": "Camp 3 (~7400 m)",
+     "minHours": 3,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 3",
+     "to": "Summit",
+     "minHours": 7,
+     "maxHours": 7
+    }
+   ],
+   "sources": [
+    "https://www.alanarnette.com/climbs/shishapangma.php"
+   ],
+   "detail": "All figures from Alan Arnette's distance/time table (ABC-C1 8 h first time, 6 h after). Included BC->ABC leg because ABC is reached on foot from the road-end base camp; excluding it gives 20-25 h (midpoint 1350 min). Peak Promotion/Nepal Expedition give similar leg times (C1-C2 4-7 h, C3-summit 9-12 h)."
+  },
+  {
+   "q": "Q217457",
+   "name": "Shkhara",
+   "route": "NE Ridge (Cockin route, Russian 4B) from the Austrian Hut, Bezengi",
+   "start": {
+    "name": "Austrian Bivouac Hut (Bezengi glacier)",
+    "elevationM": 0
+   },
+   "sections": [
+    {
+     "from": "Austrian Hut",
+     "to": "Bivouac below East Top",
+     "minHours": 10,
+     "maxHours": 14
+    },
+    {
+     "from": "Bivouac below East Top",
+     "to": "Summit",
+     "minHours": 3,
+     "maxHours": 4
+    }
+   ],
+   "sources": [
+    "https://www.summitpost.org/mountain/rock/186306/shkhara.html",
+    "https://georgia.travel/climbing-mountain-shkhara"
+   ],
+   "detail": "Hut altitude not stated by source (elevationM 0 = unknown). This Russian-side route is the commonly used one per SummitPost, but our route start (2097 m, Ushguli) is on the Georgian side. Georgian route (georgia.travel): road end 2359 m -> C1 3500 -> C2 4300 -> C3 4800 (6-7 h) -> summit; only the C2-C3 time is given, so it could not be summed."
+  },
+  {
+   "q": "Q207421",
+   "name": "Tungurahua volcano",
+   "route": "North side normal route via Refugio Nicolas Martinez",
+   "start": {
+    "name": "Park entrance above Pondoa",
+    "elevationM": 2800
+   },
+   "sections": [
+    {
+     "from": "Park entrance",
+     "to": "Refugio Nicolas Martinez (3800 m)",
+     "minHours": 3,
+     "maxHours": 4
+    },
+    {
+     "from": "Refugio",
+     "to": "Summit",
+     "minHours": 4,
+     "maxHours": 6
+    }
+   ],
+   "sources": [
+    "https://summitpost.org/tungurahua/152901"
+   ],
+   "detail": "Active volcano; access has been closed for long periods (reopened 2016). Our data start (3806 m) matches the refuge; refuge-summit alone would be 4-6 h (300 min midpoint)."
+  },
+  {
+   "q": "Q756244",
+   "name": "Tupungato Volcano",
+   "route": "Argentine approach from Mendoza (Tupungato valley)",
+   "start": {
+    "name": "Base Camp",
+    "elevationM": 3800
+   },
+   "sections": [
+    {
+     "from": "Base Camp",
+     "to": "Camp 1",
+     "minHours": 6,
+     "maxHours": 6
+    },
+    {
+     "from": "Camp 1",
+     "to": "Camp 2",
+     "minHours": 5,
+     "maxHours": 5
+    },
+    {
+     "from": "Camp 2",
+     "to": "Summit",
+     "minHours": 9,
+     "maxHours": 9
+    }
+   ],
+   "sources": [
+    "https://www.explore-share.com/trip/summit-tupungato-volcano-mendoza/",
+    "https://azimut360.com/en/tupungato-6570m/"
+   ],
+   "detail": "Single operator gives single figures. Summit-day 9 h may include descent. Chilean side (azimut360, BC 4300 m, C1 5000, C2 5700) gives no hours. SummitPost calls the Chilean SW route the normal one; route choice is a doubt."
+  }
+ ],
+ "walkSectionsMissing": [
+  {
+   "q": "Q219986",
+   "name": "Gangkhar Puensum",
+   "detail": "Highest unclimbed mountain; Bhutan has banned climbing peaks above 6000 m since 1994 (and all mountaineering since 2003). Four 1985-86 attempts failed. There is no normal route and no ascent time data."
+  },
+  {
+   "q": "Q870063",
+   "name": "Hkakabo Razi",
+   "detail": "Only one confirmed ascent (1996); no normal route and no published leg times. Himalayan Journal account (1995 attempt) gives camps ABC 3900 m, C1 4300 m, C2 5100 m but no durations."
+  },
+  {
+   "q": "Q215138",
+   "name": "Mount Fitz Roy",
+   "detail": "Technical rock/ice climb; no source gives full leg times. Partial: El Chaltén->Paso Superior ~8 h, then ~12 h climbing to a wall bivouac, summit day hours not stated (Explore-Share); Pataclimb: often done in one day from Paso Superior."
+  },
+  {
+   "q": "Q120306",
+   "name": "Mount Logan",
+   "detail": "Partial only: BC->C1 6-6.5 h (Mountain Madness, IMG), C1->King Col ~5 h (Buitenhuis), King Col->Football Field 'more than double 2.5 h' (Feathered Friends), high camp->summit 8 h (Mountain Madness) / 9-11 h summit day (IMG). No hours found for Football Field over Prospector Col to the plateau high camp, so no honest total."
+  },
+  {
+   "q": "Q1161258",
+   "name": "Mount Robson",
+   "detail": "No leg hours found. Sources give only structure: day 1 trailhead -> Forster Hut (~1700 m gain), then ~1400 m hut -> summit; 'normally three days' round trip. Only round-trip data: one SummitPost log 15h10 car-to-car; FKT 8h51. Some sources call the Kain Face the current normal route."
+  },
+  {
+   "q": "Q648551",
+   "name": "Nevado del Huila",
+   "detail": "Approach leg known (SGC 6-8 h; Explore-Share 8-10 h) but no source gives camp-to-summit hours (Explore-Share only says summit reached 6-8 am after a very early start). Andes says the central main summit may not have been climbed since the eruptions; active volcano. Treat as not found."
+  },
+  {
+   "q": "Q233351",
+   "name": "Nevado del Ruiz",
+   "detail": "Summit and glacier are closed to visitors because of volcanic activity; public access ends at Valle de las Tumbas (~4450 m, ~3 h from Brisas per park document). SummitPost gives only 'most of a day' from the old refugio; no per-leg hours found."
+  },
+  {
+   "q": "Q271700",
+   "name": "Noshaq",
+   "detail": "Only one 2019 trip report gives times (C1 ~5500 m, C2 6200 m, C3 6700 m; C2->C3 ~2-3 h, C3->summit 7 h; one 5 h C1->C2 figure with unclear start). No base camp -> Camp 1 ascent time found, and no guide/operator timetable. Partial legs listed; sums left null."
+  },
+  {
+   "q": "Q578862",
+   "name": "Pico Cristóbal Colón",
+   "detail": "No source with leg times found. Access has been restricted for years (indigenous sacred land); AAC 2023 report gives only a 4-day trek to base camp at Carcuina Lake (4600 m) and a new north-face route. Petter Bjorstad's trip report is offline."
+  },
+  {
+   "q": "Q1137644",
+   "name": "Pumori",
+   "detail": "Only partial data: BC->C1 (5650-5700 m) 3-4 h (Nepal Expedition 3 h, Nepalgram ~4 h); C3 (6480 m)->summit 4-5 h (Adventure14Summit; Swotah: summit day 8-12 h round trip). No source read gives hours for C1->C2 (6200 m) and C2->C3. Not enough to sum honestly."
+  },
+  {
+   "q": "Q207132",
+   "name": "Terich Mir",
+   "detail": "Rarely climbed; no source gives leg times from base camp. Only partial data: 2016 French team took ~6 h from a 7200 m high camp to the summit; base camp (~4700 m) to that camp not timed."
   }
  ]
 }

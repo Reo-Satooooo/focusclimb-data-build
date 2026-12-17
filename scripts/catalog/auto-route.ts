@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { CATALOG_JSON, RAW_CATALOG } from './catalog-files';
-import type { CatalogMountain } from './build-catalog';
+import type { CatalogMountain, Start } from './build-catalog';
 import { elevationProfile, elevationSampler } from './elevation';
 import { OSM_GEOFABRIK } from './fetch-osm-geofabrik';
 import { directRoute, findRoute, type LatLon, type OsmElement } from './route-finder';
@@ -20,7 +20,17 @@ const ROUTES_CSV = 'docs/design/scale-300/routes.csv';
  * 道を遠くまで探す山。noTrail: 道の無い山（大きな車道も取り、道の終わりで止める。玲央の決定）。
  * direct: 決めたスタート（m.start）から山頂まで、道を探さずに道なしの線を引く（玲央の決定。round13）
  */
-export type WideRoute = { q: string; maxGoalM: number; noTrail?: boolean; direct?: boolean };
+export type WideRoute = {
+  q: string;
+  maxGoalM: number;
+  noTrail?: boolean;
+  direct?: boolean;
+  /**
+   * 道なしの線の出発点と通過点（国の最高地点でない山。最高地点は lists.json の start）。
+   * 玲央の決定（2026-12-17）: 道が山に届いていなかった 18 座を、ふつうのルートの出発点から山頂まで引き直す
+   */
+  start?: Pick<Start, 'name' | 'lat' | 'lon' | 'elevationM' | 'via'> & { source: string };
+};
 export const readWideRoutes = () =>
   (JSON.parse(readFileSync('scripts/catalog/review.json', 'utf8')) as { wideRoute: WideRoute[] }).wideRoute;
 
@@ -30,15 +40,16 @@ export const readWideRoutes = () =>
  */
 export async function routeMountain(m: CatalogMountain, osmFile: string, wide: WideRoute[]) {
   const elements = JSON.parse(readFileSync(osmFile, 'utf8')).elements;
-  const fixed = m.start ? { lat: m.start.lat, lon: m.start.lon, name: m.start.name } : undefined;
   const w = wide.find((x) => x.q === m.q);
+  const st = w?.start ?? m.start;
+  const fixed = st ? { lat: st.lat, lon: st.lon, name: st.name } : undefined;
   // 標高でゴール・出発点を選ぶ（道の点と山頂の標高。読めなければ標高を見ずに選ぶ）
   const pts: LatLon[] = [m.coord];
   for (const e of elements as OsmElement[]) if (e.type === 'way') for (const g of e.geometry ?? []) if (g) pts.push(g);
   const elevAt = await elevationSampler(pts).catch(() => undefined);
   const r =
     w?.direct && fixed
-      ? directRoute(m.coord, fixed, m.start?.via)
+      ? directRoute(m.coord, fixed, st?.via)
       : findRoute(elements, m.coord, w?.maxGoalM, fixed, w?.noTrail, elevAt);
   let walkMinutes: number | null = null;
   if (r.line) {

@@ -21,3 +21,22 @@ export function walkMinutesDin(profile: [number, number][]): number {
   }
   return Math.round(hours * 60);
 }
+
+/**
+ * 道の終わりから山頂まで（道の無い所）の坂の見込み（案 1、玲央の決定 2026-12-17。docs/design/walk-time-review）: 25%。
+ * エベレストのルートに当てると、区間の和（1,530 分）とそろう
+ */
+export const OFF_TRAIL_SLOPE = 0.25;
+
+/** fromM（道の一番高い所）→ toM（山頂）の、残りの上りの歩行時間（分）。DIN の式と同じ高さの補正。50m ごとに足す */
+export function walkMinutesToSummit(fromM: number, toM: number): number {
+  let hours = 0;
+  for (let e = fromM; e < toM; e += 50) {
+    const dh = Math.min(50, toM - e);
+    const vertical = dh / 300;
+    const horizontal = dh / OFF_TRAIL_SLOPE / 1000 / 4;
+    const seg = Math.max(horizontal, vertical) + Math.min(horizontal, vertical) / 2;
+    hours += seg * (1 + (ALTITUDE_SLOWDOWN_PER_1000M * Math.max(0, e + dh / 2 - ALTITUDE_BASE_M)) / 1000);
+  }
+  return Math.round(hours * 60);
+}

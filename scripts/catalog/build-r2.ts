@@ -20,6 +20,7 @@ import type { CatalogMountain } from './build-catalog';
 import { CATALOG_JSON, RAW_CATALOG } from './catalog-files';
 import { OSM_GEOFABRIK } from './fetch-osm-geofabrik';
 import type { AutoRoute, OsmElement } from './route-finder';
+import { readWalkSections, routeWalk } from './walk-override';
 
 /** R2 に置くデータの版（形を変えたら上げる。アプリは版ごとに取り直す） */
 export const R2_VERSION = 1;
@@ -191,6 +192,16 @@ export async function buildR2Mountain(m: CatalogMountain, catalogWalk: number | 
     .map((e) => osmNames(e.tags))[0];
 
   const round = (v: number, dd: number) => Math.round(v * 10 ** dd) / 10 ** dd;
+  // 歩く時間: 調べた時間（catalogWalk）→ 区間の和 → 式 ＋ 道の終わりから山頂までの残り（walk-override.ts）
+  const endsAtSummit = r.goal?.kind === 'summit';
+  const timed = routeWalk(
+    m.q,
+    r.walkMinutes ?? null,
+    Math.max(...points.map((p) => p[2])),
+    m.elevationM,
+    endsAtSummit,
+    readWalkSections(),
+  );
   const contour = contourOf(maxE - minE);
   mkdirSync(out, { recursive: true });
   writeFileSync(
@@ -214,8 +225,9 @@ export async function buildR2Mountain(m: CatalogMountain, catalogWalk: number | 
     JSON.stringify({
       source: `OpenStreetMap（${osmSource}、自動のルート ${r.status}）`,
       mountain: { id: m.q, wikidata: m.q, names: m.names, summitElevation: m.elevationM },
-      endsAtSummit: r.goal?.kind === 'summit',
-      walkMinutes: catalogWalk ?? r.walkMinutes ?? null,
+      endsAtSummit,
+      walkMinutes: catalogWalk ?? timed.walkMinutes,
+      walk: timed.walk,
       camera: null,
       names: relName ?? null,
       lengthM: round(total, 1),

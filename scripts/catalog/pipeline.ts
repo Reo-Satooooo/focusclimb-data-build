@@ -21,6 +21,7 @@ import { CATALOG_JSON } from './catalog-files';
 import { OVERPASS_GAP_MS, fetchArea } from './fetch-osm-areas';
 import { OSM_GEOFABRIK, radiusReader } from './fetch-osm-geofabrik';
 import { SATELLITE_META_DIR, writeManifest } from './r2-manifest';
+import { readWalkSections, routeWalk, type WalkParts } from './walk-override';
 
 export const REQUEST_JSON = 'data-build/request.json';
 export const PIPELINE_DIR = 'data-raw/pipeline';
@@ -40,6 +41,11 @@ export type Request = {
   maxMinutes: number;
   /** 作り終えた山でも作り直す山（Wikidata の Q。直したあとに出力を作り直すとき） */
   redo?: string[];
+  /**
+   * 作り終えた山の歩く時間だけを、今の決まり（walk-override.ts）で直す。ルート・地形・衛星写真は作り直さない
+   * （玲央の決定 2026-12-17: 道の終わりから山頂までの残りを足す・区間の和で上書き）
+   */
+  retime?: boolean;
 };
 
 type MountainState = {
@@ -137,6 +143,35 @@ export const targetsOf = (req: Request, catalog: CatalogMountain[]) =>
 export const readJson = <T>(file: string, fallback: T): T =>
   existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as T) : fallback;
 const seconds = (t0: number) => Math.round((Date.now() - t0) / 100) / 10;
+
+/**
+ * 作り終えた 1 座の route.json の歩く時間だけを直す。式の時間は前に書いた内わけ（walk.base）、無ければ今の walkMinutes を使う
+ * （何回直しても残りを 2 回足さない）。直したら true
+ */
+export function retimeMountain(m: CatalogMountain, sections = readWalkSections()): boolean {
+  const file = `${r2MountainDir(m.q)}/route.json`;
+  if (m.existing || !existsSync(file)) return false;
+  const route = JSON.parse(readFileSync(file, 'utf8')) as {
+    endsAtSummit: boolean;
+    walkMinutes: number | null;
+    walk?: WalkParts;
+    points: number[][];
+  };
+  const base = route.walk ? route.walk.base : route.walkMinutes;
+  const topM = Math.max(...route.points.map((p) => p[2]));
+  const timed = routeWalk(m.q, base, topM, m.elevationM, route.endsAtSummit, sections);
+  if (timed.walkMinutes === route.walkMinutes && JSON.stringify(timed.walk) === JSON.stringify(route.walk))
+    return false;
+  // 並びを保つ（walkMinutes の次に walk）
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(route)) {
+    if (k === 'walk') continue;
+    out[k] = k === 'walkMinutes' ? timed.walkMinutes : v;
+    if (k === 'walkMinutes') out.walk = timed.walk;
+  }
+  writeFileSync(file, JSON.stringify(out));
+  return true;
+}
 
 async function processMountain(m: CatalogMountain, regions: string[], osmSeconds: number): Promise<MountainState> {
   const s: MountainState = {
@@ -258,6 +293,12 @@ async function main() {
     save();
   }
   // 取れなかった・地形の取得に失敗した山は、回ごとに取り直す（公開サーバーの混み・一時的な失敗）。ルートが無い山は取り直さない
+  if (req.retime) {
+    const sections = readWalkSections();
+    const changed = catalog.filter((m) => !(req.redo ?? []).includes(m.q) && retimeMountain(m, sections));
+    console.log(`歩く時間を直した: ${changed.length} 座（${changed.map((m) => m.q).join(' ')}）`);
+    r2?.pushAll();
+  }
   for (const [q, st] of Object.entries(state.mountains))
     if (st.status === 'failed' && (st.step === 'osm' || st.step === 'terrain')) delete state.mountains[q];
   const todo = targets.filter((m) => !state.mountains[m.q]);
